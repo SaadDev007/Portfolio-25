@@ -5,8 +5,6 @@ import { SocialIcon } from "react-social-icons";
 type Props = {};
 
 function Header({}: Props) {
-  
-
   return (
     <header
       className="sticky top-0 p-5 flex items-start justify-between max-w-7xl mx-auto z-20
@@ -50,6 +48,21 @@ function Header({}: Props) {
         }}
         className="flex flex-row items-center text-gray-300 cursor-pointer"
       >
+        <a
+          href="/assets/docs/Saad_Ilyas-Resume 03.2025.pdf" // Change this to the actual path of your resume
+          download="Saad_Ilyas_Resume.pdf"
+          className="flex items-center space-x-2 cursor-pointer"
+        >
+          {/* <SocialIcon
+            className="cursor-pointer"
+            network="share" // No direct 'download' network, so using 'share' as an alternative
+            fgColor="gray"
+            bgColor="transparent"
+          /> */}
+          <p className="uppercase hidden md:inline-flex text-sm text-gray-400">
+            Download Resume
+          </p>
+        </a>
         <SocialIcon
           className="cursor-pointer"
           network="email"
@@ -64,6 +77,5 @@ function Header({}: Props) {
     </header>
   );
 }
-
 
 export default Header;

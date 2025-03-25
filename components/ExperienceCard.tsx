@@ -22,7 +22,7 @@ function ExperienceCard({
 }: Props) {
   return (
     <article
-      className="flex flex-col rounded-lg items-center space-y-7 flex-shrink-0
+      className="mt-36 flex flex-col rounded-lg items-center space-y-7 flex-shrink-0
     w-[500px] lg:w-[600px] lg:h-[550px] xl:w-[700px] xl:h-[550px] snap-center bg-[#292929] p-0 hover:opacity-100
     opacity-40 cursor-pointer transition-opacity duration-200 overflow-hidden"
     >

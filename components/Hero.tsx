@@ -8,8 +8,8 @@ type Props = {};
 function Hero({}: Props) {
   const [text, count] = useTypewriter({
     words: [
-      "Hi, The Name's Saad Ilyas",
-      "Guy-who-loves-Coding.tsx",
+      "Hi, The Name's Saad.",
+      "Guy-who-loves-Cookiyan.tsx.",
       "<ButLovesToCodeMore />",
     ],
     loop: true,
@@ -45,9 +45,9 @@ function Hero({}: Props) {
             <button className="heroButton">Skills</button>
           </Link>
 
-          <Link href="#projects">
+          {/* <Link href="#projects">
             <button className="heroButton">Projects </button>
-          </Link>
+          </Link> */}
         </div>
       </div>
     </div>

@@ -5,6 +5,24 @@ import ExperienceCard from "./ExperienceCard";
 type Props = {};
 const experiences = [
   {
+    logo: "https://res.cloudinary.com/diktwoawx/image/upload/v1721882464/CNNC_logo_hkxagd.jpg",
+    title: "Software Engineer",
+    companyName: "CNNC",
+    logos: [
+      "https://res.cloudinary.com/diktwoawx/image/upload/v1733387787/Power-BI-Logo_ubgrax.png",
+      "https://res.cloudinary.com/diktwoawx/image/upload/v1716198828/1012818_code_development_logo_nodejs_icon_ri4ljq.png",
+      "https://res.cloudinary.com/diktwoawx/image/upload/v1716198827/1174949_js_react_js_logo_react_react_native_icon_lfq0wi.png",
+    ],
+    startDate: "July, 2024",
+    endDate: "Present",
+    bulletPoints: [
+      "Contributed to the development and enhancement of an in-house ERP system",
+      "Conducted comprehensive data analysis to derive actionable insights, improving the WANO performance index for nuclear plants using Python and Power BI",
+      "Assisted in the implementation of the NIST Cybersecurity Framework to ensure robust security measures and compliance",
+      "Provided technical guidance and mentorship to junior team members, fostering a  culture of continuous learning and growth",
+    ],
+  },
+  {
     logo: "https://res.cloudinary.com/diktwoawx/image/upload/v1716199299/iNetic_c7k2dx.jpg",
     title: "Full Stack Developer",
     companyName: "Iterranetic",
