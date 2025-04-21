@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import React from "react";
 import { SocialIcon } from "react-social-icons";
+import DownloadIcon from "@mui/icons-material/Download";
+import ThemeToggle from "./toggleTheme";
 
 type Props = {};
 
@@ -27,10 +29,20 @@ function Header({}: Props) {
         className="flex flex-row items-center"
       >
         <SocialIcon
-          url="https://linkedin.com/saad-ilyas"
+          url="https://www.linkedin.com/in/saad-ilyas-software-engineer/"
           fgColor="gray"
           bgColor="transparent"
         />
+        <SocialIcon
+          className="cursor-pointer"
+          network="email"
+          fgColor="gray"
+          bgColor="transparent"
+          url="mailto:saadilyas2060@gmail.com"
+        />
+        {/* <p className="uppercase hidden md:inline-flex text-sm text-gray-400">
+          Get in Touch
+        </p> */}
       </motion.div>
       <motion.div
         initial={{
@@ -49,30 +61,20 @@ function Header({}: Props) {
         className="flex flex-row items-center text-gray-300 cursor-pointer"
       >
         <a
-          href="/assets/docs/Saad_Ilyas-Resume 03.2025.pdf" // Change this to the actual path of your resume
+          href="/assets/docs/Saad_Ilyas-Resume 04.2025.pdf"
           download="Saad_Ilyas_Resume.pdf"
-          className="flex items-center space-x-2 cursor-pointer"
+          className="flex items-center space-x-2 text-gray-300 hover:text-white transition-all duration-200"
         >
-          {/* <SocialIcon
-            className="cursor-pointer"
-            network="share" // No direct 'download' network, so using 'share' as an alternative
-            fgColor="gray"
-            bgColor="transparent"
-          /> */}
-          <p className="uppercase hidden md:inline-flex text-sm text-gray-400">
-            Download Resume
-          </p>
+          {/* Icon for mobile */}
+          <span className="md:hidden">
+            <DownloadIcon fontSize="medium" />
+          </span>
+
+          {/* Button-like text for desktop */}
+          <span className="hidden md:inline-flex items-center bg-gray-800 px-4 py-2 rounded-md text-sm hover:bg-gray-700 transition-all duration-200">
+            Resume
+          </span>
         </a>
-        <SocialIcon
-          className="cursor-pointer"
-          network="email"
-          fgColor="gray"
-          bgColor="transparent"
-          url="mailto:saadilyas2060@gmail.com"
-        />
-        <p className="uppercase hidden md:inline-flex text-sm text-gray-400">
-          Get in Touch
-        </p>
       </motion.div>
     </header>
   );

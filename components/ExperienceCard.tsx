@@ -22,17 +22,19 @@ function ExperienceCard({
 }: Props) {
   return (
     <article
-      className="mt-36 flex flex-col rounded-lg items-center space-y-7 flex-shrink-0
-    w-[500px] lg:w-[600px] lg:h-[550px] xl:w-[700px] xl:h-[550px] snap-center bg-[#292929] p-0 hover:opacity-100
-    opacity-40 cursor-pointer transition-opacity duration-200 overflow-hidden"
+      className="flex flex-col rounded-lg items-center space-y-5 flex-shrink-0
+      w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl
+      snap-center bg-[#292929] p-4 md:p-6 lg:p-8
+      opacity-100 transition-all duration-300 hover:bg-[#313131]
+      overflow-hidden shadow-lg"
     >
       <motion.img
         initial={{
-          y: -100,
+          y: -50,
           opacity: 0,
         }}
         transition={{
-          duration: 1.2,
+          duration: 1,
         }}
         whileInView={{
           opacity: 1,
@@ -41,31 +43,47 @@ function ExperienceCard({
         viewport={{
           once: true,
         }}
-        className="w-32 h-32 rounded-full xl:w-[150px] xl:h-[150px] object-cover object-center"
+        className="w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full 
+        object-cover object-center border-2 border-gray-700 shadow-md"
         src={logo}
+        alt={`${companyName} logo`}
       />
-      <div className="px-0 md:px-10 lg:px-0 xl:px-10">
-        <h4 className="lg:text-xl xl:text-4xl font-light">{title}</h4>
-        <p className="font-bold lg:text-xl xl:text-2xl ml-1">{companyName}</p>
-        <div className="flex space-x-2 my-2">
+
+      <div className="w-full px-2 sm:px-4 md:px-6 lg:px-8">
+        <h4 className="text-lg md:text-xl lg:text-2xl xl:text-3xl font-light text-center">
+          {title}
+        </h4>
+        <p className="font-bold text-base md:text-lg lg:text-xl xl:text-2xl text-center text-gray-200">
+          {companyName}
+        </p>
+
+        <div className="flex justify-center space-x-3 my-3">
           {logos.map((logo, index) => (
-            <img
+            <motion.img
               key={index}
-              className="h-10 w-10 rounded-full"
+              whileHover={{ scale: 1.1 }}
+              className="h-8 w-8 md:h-10 md:w-10 rounded-full bg-gray-800 p-1"
               src={logo}
-              alt={`logo-${index}`}
+              alt={`Technology logo ${index + 1}`}
             />
           ))}
         </div>
-        <p className="uppercase py-5 text-gray-300 lg:text-base xl:text-lg">
+
+        <p className="uppercase py-2 md:py-3 text-gray-400 text-sm md:text-base lg:text-lg text-center">
           {startDate} - {endDate}
         </p>
+
         <ul
-          className="list-disc space-y-4 ml-5 lg:text-sm xl:text-base 
-        max-h-24 overflow-y-scroll scrollbar-thin scrollbar-track-black scrollbar-thumb-[#F7AB0A]/80"
+          className="list-disc ml-5 pr-2 space-y-2 sm:space-y-2.5 md:space-y-3
+             text-sm sm:text-sm md:text-base lg:text-lg text-gray-300
+             max-h-36 sm:max-h-44 md:max-h-52 lg:max-h-64 overflow-y-auto
+             scrollbar-thin scrollbar-track-gray-800 scrollbar-thumb-gray-500"
         >
           {bulletPoints.map((point, index) => (
-            <li key={index}>{point}</li>
+            <li key={index} className="text-gray-300">
+              <span className="absolute left-0 top-1.5 h-2 w-2 rounded-full bg-gray-400"></span>
+              {point}
+            </li>
           ))}
         </ul>
       </div>

@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import ExperienceCard from "./ExperienceCard";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type Props = {};
 const experiences = [
@@ -77,6 +78,38 @@ const experiences = [
 ];
 
 function WorkExperience({}: Props) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [scrollPosition, setScrollPosition] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleScroll = (direction: "left" | "right") => {
+    if (!scrollRef.current) return;
+
+    const cardWidth = scrollRef.current.offsetWidth;
+    const newIndex =
+      direction === "right"
+        ? Math.min(activeIndex + 1, experiences.length - 1)
+        : Math.max(activeIndex - 1, 0);
+
+    scrollRef.current.scrollTo({
+      left: newIndex * cardWidth,
+      behavior: "smooth",
+    });
+
+    setActiveIndex(newIndex);
+    setScrollPosition(newIndex * cardWidth);
+  };
+
+  const handleScrollEvent = () => {
+    if (!scrollRef.current) return;
+    setScrollPosition(scrollRef.current.scrollLeft);
+
+    // Update active index based on scroll position
+    const cardWidth = scrollRef.current.offsetWidth;
+    const newIndex = Math.round(scrollRef.current.scrollLeft / cardWidth);
+    setActiveIndex(newIndex);
+  };
+
   return (
     <motion.div
       initial={{
@@ -88,16 +121,82 @@ function WorkExperience({}: Props) {
       transition={{
         duration: 1.5,
       }}
-      className="flex space-y-7 relative overflow-hidden flex-col h-screen text-left md:flex-row
-    max-w-full px-10 justify-evenly mx-auto items-center lg:flex-row"
+      className="flex relative overflow-hidden flex-col h-screen text-left
+      max-w-full px-4 sm:px-10 justify-evenly mx-auto items-center"
     >
-      <h3 className="mb-24 absolute top-24 bottom-10 uppercase tracking-[20px] text-gray-500 text-2xl ">
+      <h3 className="absolute top-20 sm:top-24 uppercase tracking-[10px] sm:tracking-[20px] text-gray-500 text-xl sm:text-2xl">
         Experience
       </h3>
-      <div className="mt-24 w-full flex space-x-5 overflow-x-scroll p-5 lg:p-1 xl:p-1 snap-x snap-mandatory">
-        {experiences.map((experience, index) => (
-          <ExperienceCard key={index} {...experience} />
-        ))}
+
+      <div className="w-full flex flex-col items-center pt-28 sm:pt-36 lg:pt-44 px-4 sm:px-6 lg:px-10">
+        {/* Card container with snap scrolling */}
+        <div
+          ref={scrollRef}
+          onScroll={handleScrollEvent}
+          className="w-full flex overflow-x-hidden snap-x snap-mandatory scroll-smooth"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          {experiences.map((experience, index) => (
+            <div
+              key={index}
+              className="min-w-full snap-center flex justify-center px-2 sm:px-5"
+            >
+              <ExperienceCard {...experience} />
+            </div>
+          ))}
+        </div>
+
+        {/* Navigation buttons */}
+        <div className="flex justify-between w-full absolute px-4 top-1/2">
+          <button
+            onClick={() => handleScroll("left")}
+            disabled={activeIndex === 0}
+            className={`bg-gray-800/50 hover:bg-gray-800/80 text-white p-2 rounded-full 
+            transition-opacity ${
+              activeIndex === 0 ? "opacity-30 cursor-not-allowed" : "opacity-70"
+            }`}
+            aria-label="Previous experience"
+          >
+            <ChevronLeft size={24} />
+          </button>
+
+          <button
+            onClick={() => handleScroll("right")}
+            disabled={activeIndex === experiences.length - 1}
+            className={`bg-gray-800/50 hover:bg-gray-800/80 text-white p-2 rounded-full 
+            transition-opacity ${
+              activeIndex === experiences.length - 1
+                ? "opacity-30 cursor-not-allowed"
+                : "opacity-70"
+            }`}
+            aria-label="Next experience"
+          >
+            <ChevronRight size={24} />
+          </button>
+        </div>
+
+        {/* Pagination indicators */}
+        <div className="flex justify-center mt-6 space-x-2">
+          {experiences.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => {
+                if (scrollRef.current) {
+                  const cardWidth = scrollRef.current.offsetWidth;
+                  scrollRef.current.scrollTo({
+                    left: index * cardWidth,
+                    behavior: "smooth",
+                  });
+                  setActiveIndex(index);
+                }
+              }}
+              className={`h-2 w-2 rounded-full transition-all ${
+                activeIndex === index ? "bg-white w-4" : "bg-gray-500"
+              }`}
+              aria-label={`Go to experience ${index + 1}`}
+            />
+          ))}
+        </div>
       </div>
     </motion.div>
   );

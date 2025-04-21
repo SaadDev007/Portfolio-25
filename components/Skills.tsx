@@ -33,7 +33,7 @@ const skills = [
     image:
       "https://res.cloudinary.com/diktwoawx/image/upload/v1716200161/pngwing.com_2_u8zhq3.png",
     progress: 90,
-    title: "Mongodb",
+    title: "MongoDB",
     directionLeft: true,
   },
   {
@@ -73,7 +73,7 @@ const skills = [
     image:
       "https://res.cloudinary.com/diktwoawx/image/upload/v1670028861/Portfolio%202022/pngegg_zwovzz.png",
     progress: 90,
-    title: "JavaScript",
+    title: "TypeScript",
     directionLeft: true,
   },
   {
@@ -117,22 +117,24 @@ const skills = [
     directionLeft: true,
   },
 ];
+
 export default function Skills({}: Props) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      transition={{ duration: 1.5 }}
-      className="h-screen flex flex-col text-center md:text-left max-w-[2000px] xl:px-10 min-h-screen justify-center mx-auto items-center "
+      transition={{ duration: 1.2 }}
+      className="relative flex h-screen flex-col items-center justify-center px-5 mx-auto"
     >
-      <h3 className="uppercase tracking-[20px] text-gray-500 text-xl md:text-2xl">
+      <h3 className="absolute top-24 uppercase tracking-[20px] text-gray-500 text-xl sm:text-2xl">
         Skills
       </h3>
-      <h3 className="uppercase tracking-[3px] text-gray-500 text-sm">
-        Hover over a skill for current proficiency
-      </h3>
+      
+      <h3 className="text-center w-full absolute top-36 uppercase tracking-[3px] text-gray-500 text-xs sm:text-sm mb-8">
+  Hover over a skill for current proficiency
+</h3>
 
-      <div className=" mt-8 grid grid-cols-4 gap-4 md:gap-5">
+      <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-3 sm:gap-4 md:gap-5 mt-24">
         {skills.map((skill, index) => (
           <Skill key={index} {...skill} />
         ))}
