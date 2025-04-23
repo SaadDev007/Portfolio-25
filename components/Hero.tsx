@@ -9,7 +9,7 @@ function Hero({}: Props) {
   const [text] = useTypewriter({
     words: [
       "Hi, The Name's Saad.",
-      "Guy-who-loves-Cookiyan.tsx.",
+      "Guy-who-loves-Gaming.tsx",
       "<ButLovesToCodeMore />",
     ],
     loop: true,

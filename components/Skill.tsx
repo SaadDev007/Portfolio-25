@@ -29,15 +29,17 @@ export default function Skill({
         src={image}
         alt={title}
       />
-      
-      <div className="absolute opacity-0 group-hover:opacity-90 transition duration-300 ease-in-out 
+
+      <div
+        className="absolute opacity-0 group-hover:opacity-90 transition duration-300 ease-in-out 
         group-hover:bg-white rounded-full z-0
-        w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 xl:w-24 xl:h-24">
+        w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 xl:w-24 xl:h-24"
+      >
         <div className="flex flex-col items-center justify-center h-full">
           <p className="text-base sm:text-lg md:text-2xl font-bold text-black opacity-100">
             {progress}%
           </p>
-          <p className="text-xs sm:text-sm font-semibold text-black opacity-100">
+          <p className="text-[10px] sm:text-xs md:text-sm font-semibold text-black opacity-100 px-1 truncate max-w-full">
             {title}
           </p>
         </div>

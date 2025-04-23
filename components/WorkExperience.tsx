@@ -81,6 +81,10 @@ function WorkExperience({}: Props) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [scrollPosition, setScrollPosition] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+
+  const minSwipeDistance = 50;
 
   const handleScroll = (direction: "left" | "right") => {
     if (!scrollRef.current) return;
@@ -110,6 +114,32 @@ function WorkExperience({}: Props) {
     setActiveIndex(newIndex);
   };
 
+  const onTouchStart = (e: React.TouchEvent) => {
+    setTouchEnd(null); // Reset touchEnd
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+
+    const distance = touchStart - touchEnd;
+    const isSignificantSwipe = Math.abs(distance) > minSwipeDistance;
+
+    if (isSignificantSwipe) {
+      // Swipe left (negative distance) -> previous slide
+      // Swipe right (positive distance) -> next slide
+      if (distance > 0) {
+        handleScroll("right");
+      } else {
+        handleScroll("left");
+      }
+    }
+  };
+
   return (
     <motion.div
       initial={{
@@ -133,6 +163,9 @@ function WorkExperience({}: Props) {
         <div
           ref={scrollRef}
           onScroll={handleScrollEvent}
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
           className="w-full flex overflow-x-hidden snap-x snap-mandatory scroll-smooth"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >

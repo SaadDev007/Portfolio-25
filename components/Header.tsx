@@ -65,13 +65,13 @@ function Header({}: Props) {
           download="Saad_Ilyas_Resume.pdf"
           className="flex items-center space-x-2 text-gray-300 hover:text-white transition-all duration-200"
         >
-          {/* Icon for mobile */}
+          {/* Icon for mobile
           <span className="md:hidden">
             <DownloadIcon fontSize="medium" />
-          </span>
+          </span> */}
 
           {/* Button-like text for desktop */}
-          <span className="hidden md:inline-flex items-center bg-gray-800 px-4 py-2 rounded-md text-sm hover:bg-gray-700 transition-all duration-200">
+          <span className="inline-flex items-center bg-gray-800 px-4 py-2 mt-1 rounded-md text-sm hover:bg-gray-700 transition-all duration-200">
             Resume
           </span>
         </a>

@@ -81,10 +81,14 @@ export default function Home() {
         </section>
 
         {/* Footer section */}
-        <footer className="fixed bottom-5 w-full">
-          <div className="flex items-center justify-center">
-            <a href="#hero" aria-label="Back to top">
-              <ArrowCircleUpIcon className="text-white text-5xl hover:text-gray-300 transition-all duration-200" />
+        <footer className="fixed bottom-4 sm:bottom-5 w-full z-30">
+          <div className="flex items-center justify-center px-4">
+            <a
+              href="#hero"
+              aria-label="Back to top"
+              className="bg-gray-800 bg-opacity-80 rounded-full p-2 hover:bg-opacity-70 transition-all duration-200"
+            >
+              <ArrowCircleUpIcon className="text-white text-4xl md:text-5xl lg:text-6xl hover:text-gray-300 transition-all duration-200" />
             </a>
           </div>
         </footer>

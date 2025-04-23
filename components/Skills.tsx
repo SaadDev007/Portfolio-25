@@ -9,7 +9,7 @@ const skills = [
     image:
       "https://res.cloudinary.com/diktwoawx/image/upload/v1716198930/nestjs.256x255_pcfztf.png",
     progress: 90,
-    title: "JavaScript",
+    title: "NestJs",
     directionLeft: true,
   },
   {
@@ -73,7 +73,7 @@ const skills = [
     image:
       "https://res.cloudinary.com/diktwoawx/image/upload/v1670028861/Portfolio%202022/pngegg_zwovzz.png",
     progress: 90,
-    title: "TypeScript",
+    title: "Javascript",
     directionLeft: true,
   },
   {
@@ -129,10 +129,15 @@ export default function Skills({}: Props) {
       <h3 className="absolute top-24 uppercase tracking-[20px] text-gray-500 text-xl sm:text-2xl">
         Skills
       </h3>
-      
+
       <h3 className="text-center w-full absolute top-36 uppercase tracking-[3px] text-gray-500 text-xs sm:text-sm mb-8">
-  Hover over a skill for current proficiency
-</h3>
+        <span className="hidden sm:inline">
+          Hover over a skill for current proficiency
+        </span>
+        <span className="inline sm:hidden">
+          Tap on a skill for current proficiency
+        </span>
+      </h3>
 
       <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-3 sm:gap-4 md:gap-5 mt-24">
         {skills.map((skill, index) => (
