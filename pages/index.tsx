@@ -106,8 +106,8 @@ export default function Home() {
         </section>
 
         {/* Footer section */}
-        <footer className="fixed bottom-4 sm:bottom-5 w-full z-30">
-          <div className="flex items-center justify-center px-4">
+        <footer className="fixed bottom-4 sm:bottom-5 left-1/2 transform -translate-x-1/2 z-30">
+          <div className="flex items-center justify-center">
             <a
               href="#hero"
               aria-label="Back to top"
