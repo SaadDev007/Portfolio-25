@@ -8,7 +8,7 @@ const experiences = [
   {
     logo: "https://res.cloudinary.com/diktwoawx/image/upload/v1721882464/CNNC_logo_hkxagd.jpg",
     title: "Software Engineer",
-    companyName: "CNNC",
+    companyName: "China National Nuclear Corporation",
     logos: [
       "https://res.cloudinary.com/diktwoawx/image/upload/v1733387787/Power-BI-Logo_ubgrax.png",
       "https://res.cloudinary.com/diktwoawx/image/upload/v1716198828/1012818_code_development_logo_nodejs_icon_ri4ljq.png",
@@ -17,10 +17,10 @@ const experiences = [
     startDate: "July, 2024",
     endDate: "Present",
     bulletPoints: [
-      "Contributed to the development and enhancement of an in-house ERP system",
-      "Conducted comprehensive data analysis to derive actionable insights, improving the WANO performance index for nuclear plants using Python and Power BI",
-      "Assisted in the implementation of the NIST Cybersecurity Framework to ensure robust security measures and compliance",
-      "Provided technical guidance and mentorship to junior team members, fostering a  culture of continuous learning and growth",
+      "Contributing to the development and enhancement of an in-house ERP system",
+      "Conducting data analysis to derive actionable insights & improving the WANO performance index for nuclear plants using Python and Power BI",
+      "Assisting in the implementation of the NIST Cybersecurity Framework to ensure robust security measures and compliance",
+      "Providing technical guidance and mentorship to junior team members, fostering a  culture of continuous learning and growth",
     ],
   },
   {
@@ -33,11 +33,11 @@ const experiences = [
       "https://res.cloudinary.com/diktwoawx/image/upload/v1716198827/1174949_js_react_js_logo_react_react_native_icon_lfq0wi.png",
     ],
     startDate: "November 2023",
-    endDate: "Present",
+    endDate: "June 2024",
     bulletPoints: [
       "Developed full stack food delivery application for Saudi based client using Laravel and MySQL",
       "Developed analytics dashboard for sales and orders data",
-      "Developing Frontend Code Review CRM in MERN stack",
+      "Contributed to the development of Frontend Code Review CRM in MERN stack",
     ],
   },
   {
@@ -54,7 +54,6 @@ const experiences = [
     bulletPoints: [
       "Developed FixSirat Web application from scratch: https://fixsirat.netshore.com/",
       "Lead the development of Back-end REST APIs using NEST JS and Designed database in MongoDB. Frontend in NUXT 3 and designing UI/UX",
-      "Provided technical guidance and mentorship to junior team members, fostering a culture of continuous learning and growth",
       "Data analysis of issues data to discover useful insights in excel, python",
     ],
   },
@@ -84,7 +83,7 @@ function WorkExperience({}: Props) {
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
-  const minSwipeDistance = 50;
+  const minSwipeDistance = 80;
 
   const handleScroll = (direction: "left" | "right") => {
     if (!scrollRef.current) return;
@@ -151,21 +150,21 @@ function WorkExperience({}: Props) {
       transition={{
         duration: 1.5,
       }}
-      className="flex relative overflow-hidden flex-col h-screen text-left
+      className="flex relative flex-col h-screen text-left
       max-w-full px-4 sm:px-10 justify-evenly mx-auto items-center"
     >
-      <h3 className="absolute top-20 sm:top-24 uppercase tracking-[10px] sm:tracking-[20px] text-gray-500 text-xl sm:text-2xl">
+      <h3 className="absolute top-[76px] sm:top-24 uppercase tracking-[10px] sm:tracking-[20px] text-gray-500 text-xl">
         Experience
       </h3>
 
-      <div className="w-full flex flex-col items-center pt-28 sm:pt-36 lg:pt-44 px-4 sm:px-6 lg:px-10">
+      <div className="w-full flex flex-col items-center pt-20 pb-10 sm:pt-36 px-2 sm:px-4 lg:px-10 ">
         {/* Card container with snap scrolling */}
         <div
           ref={scrollRef}
-          onScroll={handleScrollEvent}
+          // onScroll={handleScrollEvent}
           onTouchStart={onTouchStart}
-          onTouchMove={onTouchMove}
-          onTouchEnd={onTouchEnd}
+          // onTouchMove={onTouchMove}
+          // onTouchEnd={onTouchEnd}
           className="w-full flex overflow-x-hidden snap-x snap-mandatory scroll-smooth"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
@@ -180,23 +179,23 @@ function WorkExperience({}: Props) {
         </div>
 
         {/* Navigation buttons */}
-        <div className="flex justify-between w-full absolute px-4 top-1/2">
+        <div className="flex justify-between w-full absolute px-8 top-1/2">
           <button
             onClick={() => handleScroll("left")}
             disabled={activeIndex === 0}
-            className={`bg-gray-800/50 hover:bg-gray-800/80 text-white p-2 rounded-full 
+            className={`bg-gray-900 hover:bg-gray-800/80 text-[#F7AB0A] p-2 rounded-full 
             transition-opacity ${
               activeIndex === 0 ? "opacity-30 cursor-not-allowed" : "opacity-70"
             }`}
             aria-label="Previous experience"
           >
-            <ChevronLeft size={24} />
+            <ChevronLeft size={20} />
           </button>
 
           <button
             onClick={() => handleScroll("right")}
             disabled={activeIndex === experiences.length - 1}
-            className={`bg-gray-800/50 hover:bg-gray-800/80 text-white p-2 rounded-full 
+            className={`bg-gray-900 md:hover:bg-gray-800/80 text-[#F7AB0A] p-2 rounded-full 
             transition-opacity ${
               activeIndex === experiences.length - 1
                 ? "opacity-30 cursor-not-allowed"
@@ -204,12 +203,12 @@ function WorkExperience({}: Props) {
             }`}
             aria-label="Next experience"
           >
-            <ChevronRight size={24} />
+            <ChevronRight size={20} />
           </button>
         </div>
 
         {/* Pagination indicators */}
-        <div className="flex justify-center mt-6 space-x-2">
+        <div className="flex justify-center space-x-2">
           {experiences.map((_, index) => (
             <button
               key={index}

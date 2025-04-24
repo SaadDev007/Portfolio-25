@@ -22,11 +22,11 @@ function ExperienceCard({
 }: Props) {
   return (
     <article
-      className="flex flex-col rounded-lg items-center space-y-5 flex-shrink-0
+      className="flex flex-col rounded-lg items-center space-y-6 flex-shrink-0
       w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl
-      snap-center bg-[#292929] p-4 md:p-6 lg:p-8
+      snap-center bg-[#292929] p-6 md:p-6 lg:p-8
       opacity-100 transition-all duration-300 hover:bg-[#313131]
-      overflow-hidden shadow-lg"
+      overflow-hidden shadow-lg mb-8"
     >
       <motion.img
         initial={{
@@ -43,7 +43,7 @@ function ExperienceCard({
         viewport={{
           once: true,
         }}
-        className="w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full 
+        className="w-16 h-16 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full 
         object-cover object-center border-2 border-gray-700 shadow-md"
         src={logo}
         alt={`${companyName} logo`}
@@ -62,7 +62,7 @@ function ExperienceCard({
             <motion.img
               key={index}
               whileHover={{ scale: 1.1 }}
-              className="h-8 w-8 md:h-10 md:w-10 rounded-full bg-gray-800 p-1"
+              className="h-10 w-10 md:h-10 md:w-10 rounded-full bg-gray-800 p-1"
               src={logo}
               alt={`Technology logo ${index + 1}`}
             />
@@ -74,17 +74,17 @@ function ExperienceCard({
         </p>
 
         <ul
-          className="list-none ml-5 pr-2 space-y-2 sm:space-y-2.5 md:space-y-3
+          className="w-full list-none ml-2 pr-2 space-y-2 sm:space-y-2.5 md:space-y-3
              text-sm sm:text-sm md:text-base lg:text-lg text-gray-300
-             max-h-36 sm:max-h-44 md:max-h-52 lg:max-h-64 overflow-y-auto
-             scrollbar-thin scrollbar-track-gray-800 scrollbar-thumb-gray-500"
+             h-36 sm:max-h-44 md:max-h-full lg:max-h-full overflow-y-scroll
+             scrollbar-thin scrollbar-track-orange-400 scrollbar-thumb-orange-500"
         >
           {bulletPoints.map((point, index) => (
             <li
               key={index}
-              className="text-gray-300 relative pl-5 flex items-start"
+              className="w-full text-gray-300 relative pl-4 flex items-start text-justify"
             >
-              <span className="absolute left-0 top-[0.45em] h-2 w-2 rounded-full bg-white"></span>
+              <span className="absolute left-0 top-[0.50em] h-1.5 w-1.5 rounded-full bg-white"></span>
               {point}
             </li>
           ))}

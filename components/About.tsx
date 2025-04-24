@@ -16,15 +16,15 @@ function About({}: Props) {
         About
       </h3>
 
-      <div className="flex flex-col md:flex-row items-center justify-center mt-36 md:mt-0 space-y-8 md:space-y-0 md:space-x-10">
+      <div className="flex flex-col md:flex-row items-center justify-center md:mt-0 space-y-8 md:space-y-0 md:space-x-10">
         <motion.img
           initial={{ x: -100, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
           transition={{ duration: 1 }}
           viewport={{ once: true }}
           src="https://res.cloudinary.com/diktwoawx/image/upload/v1716197226/linkedinPFP_bs49bq.jpg"
-          className="flex-shrink-0 w-48 h-48 rounded-full object-cover 
-                   sm:w-56 sm:h-56 md:w-64 md:h-64 md:rounded-lg lg:w-80 lg:h-80 xl:w-96 xl:h-96
+          className="flex-shrink-0 w-36 h-36 rounded-full object-cover 
+                   md:w-64 md:h-64 md:rounded-lg lg:w-70 lg:h-70 xl:w-96 xl:h-96
                    shadow-lg border border-gray-700"
           alt="Profile picture"
         />
@@ -39,34 +39,20 @@ function About({}: Props) {
           </h4>
 
           <div
-            className="text-sm sm:text-base space-y-3 text-gray-300 max-h-56 sm:max-h-64 md:max-h-96 overflow-y-auto pr-2
+            className="text-justify text-sm md:text-xl space-y-2 text-gray-300 max-h-60 sm:max-h-64 md:max-h-96 overflow-y-auto pr-2
                          scrollbar-thin scrollbar-track-gray-800 scrollbar-thumb-gray-400"
           >
             <p>
-              I have built a solid foundation in web development and data
-              technologies. My technical expertise spans modern frameworks such
-              as NestJS, Nuxt3, ReactJS, Laravel, and Django. Additionally, I am
-              proficient in data-focused tools and libraries, including pandas,
-              NumPy, matplotlib, seaborn, Beautiful Soup, Tableau and Power BI.
-            </p>
-
-            <p>
-              I have contributed to diverse projects, designing and developing
-              dynamic web applications using JavaScript, Python, PHP, and
-              TypeScript. Leveraging my data science skills, I've delivered
-              actionable insights through analysis, visualization, and
-              reporting, meeting the unique needs of clients and stakeholders.
-            </p>
-
-            <p>
-              I am deeply passionate about staying at the forefront of
-              technology. Whether mastering new tools, adopting cutting-edge
-              practices, or solving complex challenges, I am driven by a
-              commitment to personal growth and impactful innovation.
-              Collaboration, creativity, and curiosity are at the heart of my
-              approach to work, and I strive to deliver meaningful solutions
-              that make a difference. Let's connect to share ideas, collaborate,
-              or explore exciting opportunities in technology!
+              I'm a web and data technologist with hands-on experience in
+              frameworks like NestJS, NextJS, ReactJS, Laravel, and Django. I
+              work fluently with tools like pandas, NumPy, matplotlib, seaborn,
+              Beautiful Soup, Tableau, and Power BI. I’ve built full-stack apps
+              using JavaScript, Python, PHP, and TypeScript, SQL, MongoDB and
+              delivered insights through data analysis and visualization. I'm
+              familiar with AWS services and also have experience in
+              implementing NIST standards for secure and scalable solutions.
+              Outside of work, I enjoy gaming, watching sports and doing fitness
+              activities. Let’s connect!
             </p>
           </div>
         </div>
