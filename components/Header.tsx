@@ -32,13 +32,14 @@ function Header({}: Props) {
           url="https://www.linkedin.com/in/saad-ilyas-software-engineer/"
           fgColor="gray"
           bgColor="transparent"
+          target="_blank"
         />
         <SocialIcon
           className="cursor-pointer"
           network="email"
           fgColor="gray"
           bgColor="transparent"
-          url="mailto:saadilyas2060@gmail.com"
+          url="mailto:saadilyas630@gmail.com"
         />
         {/* <p className="uppercase hidden md:inline-flex text-sm text-gray-400">
           Get in Touch

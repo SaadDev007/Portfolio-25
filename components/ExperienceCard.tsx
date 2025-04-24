@@ -74,14 +74,17 @@ function ExperienceCard({
         </p>
 
         <ul
-          className="list-disc ml-5 pr-2 space-y-2 sm:space-y-2.5 md:space-y-3
+          className="list-none ml-5 pr-2 space-y-2 sm:space-y-2.5 md:space-y-3
              text-sm sm:text-sm md:text-base lg:text-lg text-gray-300
              max-h-36 sm:max-h-44 md:max-h-52 lg:max-h-64 overflow-y-auto
              scrollbar-thin scrollbar-track-gray-800 scrollbar-thumb-gray-500"
         >
           {bulletPoints.map((point, index) => (
-            <li key={index} className="text-gray-300">
-              <span className="absolute left-0 top-1.5 h-2 w-2 rounded-full bg-gray-400"></span>
+            <li
+              key={index}
+              className="text-gray-300 relative pl-5 flex items-start"
+            >
+              <span className="absolute left-0 top-[0.45em] h-2 w-2 rounded-full bg-white"></span>
               {point}
             </li>
           ))}

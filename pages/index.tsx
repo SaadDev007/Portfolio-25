@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import About from "../components/About";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
@@ -8,9 +8,24 @@ import WorkExperience from "../components/WorkExperience";
 import ArrowCircleUpIcon from "@mui/icons-material/ArrowCircleUp";
 
 export default function Home() {
-  // Smooth scroll handling for Safari and other browsers that might not support it natively
+  // State to track if the device is mobile
+  const [isMobile, setIsMobile] = useState(false);
+
   useEffect(() => {
-    // Check if smooth scrolling is natively supported
+    // Detect if device is mobile
+    const checkMobile = () => {
+      const userAgent = navigator.userAgent.toLowerCase();
+      const isMobileDevice =
+        /android|webos|iphone|ipad|ipod|blackberry|windows phone/i.test(
+          userAgent
+        );
+      setIsMobile(isMobileDevice);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    // Smooth scroll polyfill only if needed
     if (
       typeof window !== "undefined" &&
       !("scrollBehavior" in document.documentElement.style)
@@ -20,7 +35,7 @@ export default function Home() {
       });
     }
 
-    // Handle internal link scrolling with offset for fixed header
+    // Handle internal link scrolling with different behavior for mobile and desktop
     const handleLinkClick = (e) => {
       const target = e.target;
       if (
@@ -34,20 +49,30 @@ export default function Home() {
           const yOffset = -80; // Adjust based on your header height
           const y =
             element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-          window.scrollTo({ top: y, behavior: "smooth" });
+
+          // Apply smooth scrolling only on mobile
+          window.scrollTo({
+            top: y,
+            behavior: isMobile ? "smooth" : "auto",
+          });
         }
       }
     };
 
     document.addEventListener("click", handleLinkClick);
-    return () => document.removeEventListener("click", handleLinkClick);
-  }, []);
+    return () => {
+      document.removeEventListener("click", handleLinkClick);
+      window.removeEventListener("resize", checkMobile);
+    };
+  }, [isMobile]);
+
+  // Apply snap scrolling only on desktop
+  const scrollClass = isMobile
+    ? "bg-[rgb(36,36,36)] text-white h-screen snap-y snap-mandatory overflow-y-scroll overflow-x-hidden z-0 scrollbar scrollbar-track-gray-400/20 scrollbar-thumb-[#F7AB0A]/80"
+    : "bg-[rgb(36,36,36)] text-white h-screen overflow-y-scroll overflow-x-hidden z-0 scrollbar scrollbar-track-gray-400/20 scrollbar-thumb-[#F7AB0A]/80";
 
   return (
-    <div
-      className="bg-[rgb(36,36,36)] text-white h-screen snap-y snap-mandatory overflow-y-scroll 
-                  overflow-x-hidden z-0 scrollbar scrollbar-track-gray-400/20 scrollbar-thumb-[#F7AB0A]/80"
-    >
+    <div className={scrollClass}>
       <Head>
         <title>Saad's Portfolio</title>
         <meta

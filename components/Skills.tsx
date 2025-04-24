@@ -64,7 +64,7 @@ const skills = [
     _type: "string",
     image:
       "https://res.cloudinary.com/diktwoawx/image/upload/v1716198827/4375050_logo_python_icon_a2olea.png",
-    progress: 90,
+    progress: 85,
     title: "Python",
     directionLeft: true,
   },
