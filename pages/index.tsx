@@ -36,14 +36,14 @@ export default function Home() {
     }
 
     // Handle internal link scrolling with different behavior for mobile and desktop
-    const handleLinkClick = (e) => {
-      const target = e.target;
+    const handleLinkClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
       if (
         target.tagName === "A" &&
         target.getAttribute("href")?.startsWith("#")
       ) {
         const id = target.getAttribute("href");
-        const element = document.querySelector(id);
+        const element = document.querySelector(id!);
         if (element) {
           e.preventDefault();
           const yOffset = -80; // Adjust based on your header height
