@@ -10,13 +10,13 @@ function About({}: Props) {
       whileInView={{ opacity: 1 }}
       transition={{ duration: 1.2 }}
       className="relative flex h-screen flex-col items-center px-4 sm:px-8 md:px-10 
-        text-center md:text-left max-w-7xl mx-auto md:flex-row justify-evenly"
+        text-center md:text-left max-w-7xl mx-auto md:flex-row justify-evenly pt-28 sm:pt-36 lg:pt-44"
     >
       <h3 className="absolute top-20 sm:top-24 uppercase tracking-[10px] sm:tracking-[20px] text-gray-500 text-xl sm:text-2xl">
         About
       </h3>
 
-      <div className="flex flex-col md:flex-row items-center justify-center md:mt-0 space-y-8 md:space-y-0 md:space-x-10">
+      <div className="flex flex-col md:flex-row items-center justify-center mt-8 md:mt-0 space-y-8 md:space-y-0 md:space-x-10 gap-6 ">
         <motion.img
           initial={{ x: -100, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
@@ -39,8 +39,8 @@ function About({}: Props) {
           </h4>
 
           <div
-            className="text-justify text-sm md:text-xl space-y-2 text-gray-300 max-h-60 sm:max-h-64 md:max-h-96 overflow-y-auto pr-2
-                         scrollbar-thin scrollbar-track-gray-800 scrollbar-thumb-gray-400"
+            className="text-justify text-sm md:text-xl space-y-2 text-gray-300 max-h-60 sm:max-h-64 md:max-h-96 pr-2
+                         "
           >
             <p>
               I'm a web and data technologist with hands-on experience in

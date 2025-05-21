@@ -77,6 +77,10 @@ const experiences = [
 ];
 
 function WorkExperience({}: Props) {
+  const [screenSize, setScreenSize] = useState({
+    width: typeof window !== "undefined" ? window.innerWidth : 0,
+    height: typeof window !== "undefined" ? window.innerHeight : 0,
+  });
   const scrollRef = useRef<HTMLDivElement>(null);
   const [scrollPosition, setScrollPosition] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -139,6 +143,18 @@ function WorkExperience({}: Props) {
     }
   };
 
+  const getContentPadding = () => {
+    if (screenSize.width < 640) {
+      return "pt-28";
+    } else if (screenSize.width < 768) {
+      return "pt-32";
+    } else if (screenSize.width < 1024) {
+      return "pt-36";
+    } else {
+      return "pt-48";
+    }
+  };
+
   return (
     <motion.div
       initial={{
@@ -150,10 +166,10 @@ function WorkExperience({}: Props) {
       transition={{
         duration: 1.5,
       }}
-      className="flex relative flex-col h-screen text-left
-      max-w-full px-4 sm:px-10 justify-evenly mx-auto items-center"
+      className="flex relative flex-col h-screen md:h-auto text-left
+      max-w-full px-4 sm:px-10 justify-evenly mx-auto items-center pt-28"
     >
-      <h3 className="absolute top-[76px] sm:top-24 uppercase tracking-[10px] sm:tracking-[20px] text-gray-500 text-xl">
+      <h3 className="absolute top-24 sm:top-28 uppercase tracking-[10px] sm:tracking-[20px] text-gray-500 text-xl sm:text-2xl">
         Experience
       </h3>
 
@@ -179,11 +195,11 @@ function WorkExperience({}: Props) {
         </div>
 
         {/* Navigation buttons */}
-        <div className="flex justify-between w-full absolute px-8 top-1/2">
+        <div className="flex justify-between w-full absolute px-6 top-1/2 pt-20">
           <button
             onClick={() => handleScroll("left")}
             disabled={activeIndex === 0}
-            className={`bg-gray-900 hover:bg-gray-800/80 text-[#F7AB0A] p-2 rounded-full 
+            className={`bg-gray-800/50 hover:bg-gray-800/80 text-[#F7AB0A] p-2 rounded-full 
             transition-opacity ${
               activeIndex === 0 ? "opacity-30 cursor-not-allowed" : "opacity-70"
             }`}
@@ -195,7 +211,7 @@ function WorkExperience({}: Props) {
           <button
             onClick={() => handleScroll("right")}
             disabled={activeIndex === experiences.length - 1}
-            className={`bg-gray-900 md:hover:bg-gray-800/80 text-[#F7AB0A] p-2 rounded-full 
+            className={`bg-gray-800/50 hover:bg-gray-800/80 text-[#F7AB0A] p-2 rounded-full 
             transition-opacity ${
               activeIndex === experiences.length - 1
                 ? "opacity-30 cursor-not-allowed"

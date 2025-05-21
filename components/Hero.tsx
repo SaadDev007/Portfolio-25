@@ -17,7 +17,7 @@ function Hero({}: Props) {
   });
 
   return (
-    <div className="h-screen flex flex-col items-center justify-center text-center overflow-hidden relative">
+    <div className="h-screen flex flex-col items-center justify-center text-center overflow-hidden relative ">
       <BackgroundCircles />
 
       <div className="z-20 flex flex-col items-center space-y-5 sm:space-y-6 md:space-y-8">
@@ -45,6 +45,9 @@ function Hero({}: Props) {
 
             <Link href="#experience">
               <button className="heroButton">Experience</button>
+            </Link>
+            <Link href="#certifications">
+              <button className="heroButton">Certifications</button>
             </Link>
 
             <Link href="#skills">

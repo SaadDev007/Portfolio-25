@@ -6,10 +6,14 @@ import Hero from "../components/Hero";
 import Skills from "../components/Skills";
 import WorkExperience from "../components/WorkExperience";
 import ArrowCircleUpIcon from "@mui/icons-material/ArrowCircleUp";
+import Certificates from "../components/Certificates";
+import Footer from "../components/Footer";
 
 export default function Home() {
   // State to track if the device is mobile
   const [isMobile, setIsMobile] = useState(false);
+
+  // const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
     // Detect if device is mobile
@@ -21,9 +25,17 @@ export default function Home() {
         );
       setIsMobile(isMobileDevice);
     };
+    // const handleScroll = () => {
+    //   if (window.scrollY > 00) {
+    //     setShowBackToTop(true);
+    //   } else {
+    //     setShowBackToTop(false);
+    //   }
+    // };
 
     checkMobile();
     window.addEventListener("resize", checkMobile);
+    // window.addEventListener("scroll", handleScroll);
 
     // Smooth scroll polyfill only if needed
     if (
@@ -63,16 +75,21 @@ export default function Home() {
     return () => {
       document.removeEventListener("click", handleLinkClick);
       window.removeEventListener("resize", checkMobile);
+      // window.removeEventListener("scroll", handleScroll);
     };
   }, [isMobile]);
 
-  // Apply snap scrolling only on desktop
-  const scrollClass = isMobile
-    ? "bg-[rgb(36,36,36)] text-white h-screen snap-y snap-mandatory overflow-y-scroll overflow-x-hidden z-0 scrollbar scrollbar-track-gray-400/20 scrollbar-thumb-[#F7AB0A]/80"
-    : "bg-[rgb(36,36,36)] text-white h-screen overflow-y-scroll overflow-x-hidden z-0 scrollbar scrollbar-track-gray-400/20 scrollbar-thumb-[#F7AB0A]/80";
+  // // Apply snap scrolling only on desktop
+  // const scrollClass = isMobile
+  //   ? "bg-[rgb(36,36,36)] text-white h-screen snap-y snap-mandatory overflow-y-scroll overflow-x-hidden z-0 scrollbar scrollbar-track-gray-400/20 scrollbar-thumb-[#F7AB0A]/80"
+  //   : "bg-[rgb(36,36,36)] text-white h-screen overflow-y-scroll overflow-x-hidden z-0 scrollbar scrollbar-track-gray-400/20 scrollbar-thumb-[#F7AB0A]/80";
+  // Container class that won't cause double scrollbar
+  const containerClass =
+    "bg-[rgb(36,36,36)] text-white scrollbar scrollbar-track-gray-400/20 scrollbar-thumb-[#F7AB0A]/80";
 
+  const contentClass = isMobile ? "snap-y snap-mandatory" : "";
   return (
-    <div className={scrollClass}>
+    <div className={containerClass}>
       <Head>
         <title>Saad's Portfolio</title>
         <meta
@@ -88,35 +105,40 @@ export default function Home() {
 
       <Header />
 
-      <main>
+      <main className={contentClass}>
         <section id="hero" className="snap-start h-screen">
           <Hero />
         </section>
 
-        <section id="about" className="snap-center h-screen">
+        <section id="about" className="snap-center ">
           <About />
         </section>
 
-        <section id="experience" className="snap-center h-screen">
+        <section id="experience" className="snap-center ">
           <WorkExperience />
         </section>
+        <section id="certifications" className="snap-center ">
+          <Certificates />
+        </section>
 
-        <section id="skills" className="snap-center h-screen">
+        <section id="skills" className="snap-center ">
           <Skills />
         </section>
 
         {/* Footer section */}
-        <footer className="fixed bottom-4 sm:bottom-5 left-1/2 transform -translate-x-1/2 z-30">
-          <div className="flex items-center justify-center">
-            <a
-              href="#hero"
-              aria-label="Back to top"
-              className="bg-gray-800 bg-opacity-80 rounded-full p-2 hover:bg-opacity-70 transition-all duration-200"
-            >
-              <ArrowCircleUpIcon className="text-white text-4xl md:text-5xl lg:text-6xl hover:text-gray-300 transition-all duration-200" />
-            </a>
-          </div>
-        </footer>
+        <section id="footer" className="snap-center">
+          <Footer />
+        </section>
+
+        <div className="fixed bottom-8 right-8 z-50">
+          <a
+            href="#hero"
+            aria-label="Back to top"
+            className="bg-[#F7AB0A]/80 rounded-full p-2 hover:bg-[#F7AB0A]/60 transition-all duration-200 flex items-center justify-center shadow-lg"
+          >
+            <ArrowCircleUpIcon className="text-[rgb(36,36,36)] text-4xl md:text-5xl hover:text-gray-700 transition-all duration-200" />
+          </a>
+        </div>
       </main>
     </div>
   );
