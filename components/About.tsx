@@ -10,13 +10,13 @@ function About({}: Props) {
       whileInView={{ opacity: 1 }}
       transition={{ duration: 1.2 }}
       className="relative flex h-screen flex-col items-center px-4 sm:px-8 md:px-10 
-        text-center md:text-left max-w-7xl mx-auto md:flex-row justify-evenly"
+        text-center md:text-left max-w-7xl mx-auto md:flex-row justify-evenly pt-28 sm:pt-36 lg:pt-44"
     >
       <h3 className="absolute top-20 sm:top-24 uppercase tracking-[10px] sm:tracking-[20px] text-gray-500 text-xl sm:text-2xl">
         About
       </h3>
 
-      <div className="flex flex-col md:flex-row items-center justify-center mt-36 md:mt-0 space-y-8 md:space-y-0 md:space-x-10">
+      <div className="flex flex-col md:flex-row items-center justify-center mt-8 md:mt-0 space-y-8 md:space-y-0 md:space-x-10 gap-6 ">
         <motion.img
           initial={{ x: -100, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
@@ -39,34 +39,20 @@ function About({}: Props) {
           </h4>
 
           <div
-            className="text-sm sm:text-base space-y-3 text-gray-300 max-h-56 sm:max-h-64 md:max-h-96 overflow-y-auto pr-2
-                         scrollbar-thin scrollbar-track-gray-800 scrollbar-thumb-gray-400"
+            className="text-sm sm:text-base space-y-3 text-gray-300 max-h-56 sm:max-h-64 md:max-h-96 pr-2
+                         "
           >
             <p>
-              I have built a solid foundation in web development and data
-              technologies. My technical expertise spans modern frameworks such
-              as NestJS, Nuxt3, ReactJS, Laravel, and Django. Additionally, I am
-              proficient in data-focused tools and libraries, including pandas,
-              NumPy, matplotlib, seaborn, Beautiful Soup, Tableau and Power BI.
-            </p>
-
-            <p>
-              I have contributed to diverse projects, designing and developing
-              dynamic web applications using JavaScript, Python, PHP, and
-              TypeScript. Leveraging my data science skills, I've delivered
-              actionable insights through analysis, visualization, and
-              reporting, meeting the unique needs of clients and stakeholders.
-            </p>
-
-            <p>
-              I am deeply passionate about staying at the forefront of
-              technology. Whether mastering new tools, adopting cutting-edge
-              practices, or solving complex challenges, I am driven by a
-              commitment to personal growth and impactful innovation.
-              Collaboration, creativity, and curiosity are at the heart of my
-              approach to work, and I strive to deliver meaningful solutions
-              that make a difference. Let's connect to share ideas, collaborate,
-              or explore exciting opportunities in technology!
+              I'm a web and data technologist with hands-on experience in
+              frameworks like NestJS, NextJS, ReactJS, Laravel, and Django. I
+              work fluently with tools like pandas, NumPy, matplotlib, seaborn,
+              Beautiful Soup, Tableau, and Power BI. I’ve built full-stack apps
+              using JavaScript, Python, PHP, and TypeScript, SQL, MongoDB and
+              delivered insights through data analysis and visualization. I'm
+              familiar with AWS services and also have experience in
+              implementing NIST standards for secure and scalable solutions.
+              Outside of work, I enjoy gaming, watching sports and doing fitness
+              activities. Let’s connect!
             </p>
           </div>
         </div>
