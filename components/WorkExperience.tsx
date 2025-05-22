@@ -201,15 +201,11 @@ function WorkExperience({}: Props) {
       }}
       className="flex relative overflow-hidden flex-col h-screen md:h-auto text-left
       max-w-full px-4 sm:px-10 justify-evenly mx-auto items-center pt-24"
-      className="flex relative overflow-hidden flex-col h-screen md:h-auto text-left
-      max-w-full px-4 sm:px-10 justify-evenly mx-auto items-center pt-24"
     >
-      <h3 className="absolute top-24 sm:top-28 uppercase tracking-[10px] sm:tracking-[20px] text-gray-500 text-xl sm:text-2xl">
       <h3 className="absolute top-24 sm:top-28 uppercase tracking-[10px] sm:tracking-[20px] text-gray-500 text-xl sm:text-2xl">
         Experience
       </h3>
 
-      <div className="w-full flex flex-col items-center pt-24 sm:pt-32 md:pt-36 lg:pt-48 mb-10">
       <div className="w-full flex flex-col items-center pt-24 sm:pt-32 md:pt-36 lg:pt-48 mb-10">
         {/* Card container with snap scrolling */}
         <div
