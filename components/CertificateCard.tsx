@@ -5,9 +5,10 @@ type Props = {
   logo: string;
   title: string;
   image: string;
+  certUrl: string;
 };
 
-function CertificateCard({ logo, title, image }: Props) {
+function CertificateCard({ logo, title, image, certUrl }: Props) {
   return (
     <article
       className="flex flex-col rounded-lg items-center space-y-5 flex-shrink-0
@@ -55,10 +56,10 @@ function CertificateCard({ logo, title, image }: Props) {
 
         <div className="flex justify-center mt-4">
           <a
-            href="#"
+            href={certUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-black text-xs sm:text-sm text-center block mx-auto py-1.5 px-3 
+            className="text-black text-xs sm:text-sm text-center block mx-auto py-1.5 px-3 mt-2 
             rounded-xl bg-yellow-500 hover:bg-yellow-400 transition-colors duration-300
             w-28 sm:w-32 font-medium"
           >

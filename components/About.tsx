@@ -23,8 +23,8 @@ function About({}: Props) {
           transition={{ duration: 1 }}
           viewport={{ once: true }}
           src="https://res.cloudinary.com/diktwoawx/image/upload/v1716197226/linkedinPFP_bs49bq.jpg"
-          className="flex-shrink-0 w-36 h-36 rounded-full object-cover 
-                   md:w-64 md:h-64 md:rounded-lg lg:w-70 lg:h-70 xl:w-96 xl:h-96
+          className="flex-shrink-0 w-40 h-40 rounded-full object-cover 
+                   sm:w-56 sm:h-56 md:w-64 md:h-64 md:rounded-lg lg:w-80 lg:h-80 xl:w-96 xl:h-96
                    shadow-lg border border-gray-700"
           alt="Profile picture"
         />
@@ -38,22 +38,17 @@ function About({}: Props) {
             background
           </h4>
 
-          <div
-            className="text-justify text-sm md:text-xl space-y-2 text-gray-300 max-h-60 sm:max-h-64 md:max-h-96 pr-2
-                         "
-          >
-            <p>
-              I'm a web and data technologist with hands-on experience in
-              frameworks like NestJS, NextJS, ReactJS, Laravel, and Django. I
-              work fluently with tools like pandas, NumPy, matplotlib, seaborn,
-              Beautiful Soup, Tableau, and Power BI. I’ve built full-stack apps
-              using JavaScript, Python, PHP, and TypeScript, SQL, MongoDB and
-              delivered insights through data analysis and visualization. I'm
-              familiar with AWS services and also have experience in
-              implementing NIST standards for secure and scalable solutions.
-              Outside of work, I enjoy gaming, watching sports and doing fitness
-              activities. Let’s connect!
-            </p>
+          <div className="text-justify text-sm md:text-xl space-y-2 text-gray-300 max-h-72 sm:max-h-72 md:max-h-96 overflow-y-visible px-1">
+            I'm a web and data technologist with hands-on experience in
+            frameworks like NestJS, NextJS, ReactJS, Laravel, and Django. I work
+            fluently with tools like pandas, NumPy, matplotlib, seaborn,
+            Beautiful Soup, Tableau, and Power BI. I’ve built full-stack apps
+            using JavaScript, Python, PHP, and TypeScript, SQL, MongoDB and
+            delivered insights through data analysis and visualization. I'm
+            familiar with AWS services and also have experience in implementing
+            NIST standards for secure and scalable solutions. Outside of work, I
+            enjoy gaming, watching sports and doing fitness activities. Let’s
+            connect!
           </div>
         </div>
       </div>

@@ -32,7 +32,7 @@ export default function Skill({
 
       <div
         className="absolute opacity-0 group-hover:opacity-90 transition duration-300 ease-in-out 
-        group-hover:bg-white rounded-full z-0
+        group-hover:bg-gray-300 rounded-full z-0
         w-16 h-16 sm:w-16 sm:h-16 md:w-20 md:h-20 xl:w-24 xl:h-24"
       >
         <div className="flex flex-col items-center justify-center h-full">

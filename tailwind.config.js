@@ -6,7 +6,11 @@ module.exports = {
   ],
   darkMode: "class",
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        worksans: ['"Work Sans"', "sans-serif"],
+      },
+    },
   },
   plugins: [],
 };
