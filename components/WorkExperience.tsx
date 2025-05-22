@@ -81,6 +81,10 @@ function WorkExperience({}: Props) {
   //   width: typeof window !== "undefined" ? window.innerWidth : 0,
   //   height: typeof window !== "undefined" ? window.innerHeight : 0,
   // });
+  // const [screenSize, setScreenSize] = useState({
+  //   width: typeof window !== "undefined" ? window.innerWidth : 0,
+  //   height: typeof window !== "undefined" ? window.innerHeight : 0,
+  // });
   const scrollRef = useRef<HTMLDivElement>(null);
   const [scrollPosition, setScrollPosition] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -125,13 +129,42 @@ function WorkExperience({}: Props) {
   // const onTouchMove = (e: React.TouchEvent) => {
   //   setTouchEnd(e.targetTouches[0].clientX);
   // };
+  // const onTouchMove = (e: React.TouchEvent) => {
+  //   setTouchEnd(e.targetTouches[0].clientX);
+  // };
 
+  // const onTouchEnd = () => {
+  //   if (!touchStart || !touchEnd) return;
   // const onTouchEnd = () => {
   //   if (!touchStart || !touchEnd) return;
 
   //   const distance = touchStart - touchEnd;
   //   const isSignificantSwipe = Math.abs(distance) > minSwipeDistance;
+  //   const distance = touchStart - touchEnd;
+  //   const isSignificantSwipe = Math.abs(distance) > minSwipeDistance;
 
+  //   if (isSignificantSwipe) {
+  //     // Swipe left (negative distance) -> previous slide
+  //     // Swipe right (positive distance) -> next slide
+  //     if (distance > 0) {
+  //       handleScroll("right");
+  //     } else {
+  //       handleScroll("left");
+  //     }
+  //   }
+  // };
+
+  // const getContentPadding = () => {
+  //   if (screenSize.width < 640) {
+  //     return "pt-28";
+  //   } else if (screenSize.width < 768) {
+  //     return "pt-32";
+  //   } else if (screenSize.width < 1024) {
+  //     return "pt-36";
+  //   } else {
+  //     return "pt-48";
+  //   }
+  // };
   //   if (isSignificantSwipe) {
   //     // Swipe left (negative distance) -> previous slide
   //     // Swipe right (positive distance) -> next slide
@@ -168,11 +201,15 @@ function WorkExperience({}: Props) {
       }}
       className="flex relative overflow-hidden flex-col h-screen md:h-auto text-left
       max-w-full px-4 sm:px-10 justify-evenly mx-auto items-center pt-24"
+      className="flex relative overflow-hidden flex-col h-screen md:h-auto text-left
+      max-w-full px-4 sm:px-10 justify-evenly mx-auto items-center pt-24"
     >
+      <h3 className="absolute top-24 sm:top-28 uppercase tracking-[10px] sm:tracking-[20px] text-gray-500 text-xl sm:text-2xl">
       <h3 className="absolute top-24 sm:top-28 uppercase tracking-[10px] sm:tracking-[20px] text-gray-500 text-xl sm:text-2xl">
         Experience
       </h3>
 
+      <div className="w-full flex flex-col items-center pt-24 sm:pt-32 md:pt-36 lg:pt-48 mb-10">
       <div className="w-full flex flex-col items-center pt-24 sm:pt-32 md:pt-36 lg:pt-48 mb-10">
         {/* Card container with snap scrolling */}
         <div
@@ -182,8 +219,8 @@ function WorkExperience({}: Props) {
           onTouchStart={onTouchStart}
           // onTouchMove={onTouchMove}
           // onTouchEnd={onTouchEnd}
-          // onTouchMove={onTouchMove}
-          // onTouchEnd={onTouchEnd}
+          // // onTouchMove={onTouchMove}
+          // // onTouchEnd={onTouchEnd}
           className="w-full flex overflow-x-hidden snap-x snap-mandatory scroll-smooth"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
