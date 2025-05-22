@@ -124,9 +124,9 @@ export default function Skills({}: Props) {
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 1.2 }}
-      className="relative flex h-screen flex-col items-center justify-center px-5 mx-auto"
+      className="relative flex h-screen flex-col items-center justify-center px-5 mx-auto pt-pt-24"
     >
-      <h3 className="absolute top-24 uppercase tracking-[20px] text-gray-500 text-xl sm:text-2xl">
+      <h3 className="absolute top-20 sm:top-24 uppercase tracking-[10px] sm:tracking-[20px] text-gray-500 text-xl sm:text-2xl ">
         Skills
       </h3>
 

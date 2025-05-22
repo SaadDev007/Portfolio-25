@@ -72,7 +72,7 @@ function Header({}: Props) {
           </span> */}
 
           {/* Button-like text for desktop */}
-          <span className="inline-flex items-center bg-gray-800 px-4 py-2 mt-1 rounded-md text-sm hover:bg-gray-700 transition-all duration-200">
+          <span className="inline-flex items-center bg-gray-800 px-4 py-2 mt-1 rounded-md text-sm hover:bg-gray-700 transition-all duration-200 font-medium">
             Resume
           </span>
         </a>
