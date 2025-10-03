@@ -39,16 +39,21 @@ function About({}: Props) {
           </h4>
 
           <div className="text-justify text-sm md:text-xl space-y-2 text-gray-300 max-h-72 sm:max-h-72 md:max-h-96 overflow-y-visible px-1">
-            I'm a web and data technologist with hands-on experience in
-            frameworks like NestJS, NextJS, ReactJS, Laravel, and Django. I work
-            fluently with tools like pandas, NumPy, matplotlib, seaborn,
-            Beautiful Soup, Tableau, and Power BI. I’ve built full-stack apps
-            using JavaScript, Python, PHP, and TypeScript, SQL, MongoDB and
-            delivered insights through data analysis and visualization. I'm
-            familiar with AWS services and also have experience in implementing
-            NIST standards for secure and scalable solutions. Outside of work, I
-            enjoy gaming, watching sports and doing fitness activities. Let’s
-            connect!
+            Result driven Full-Stack Developer with 2+ years of experience
+            specializing in the MERN stack and building scalable web
+            applications. Currently focused on full-stack development for a
+            critical procurement ERP system. Proven ability to lead back-end
+            development, designing and testing robust REST APIs using
+            technologies like Nest.js and FastAPI. I bring strong database
+            proficiency (MongoDB, PostgreSQL, MySQL) and extensive experience
+            with modern frameworks like NEXT.js. I also leverage skills in
+            Python, Power BI, and Tableau for comprehensive data analysis, and
+            have successfully integrated AI/ML concepts, including developing an
+            AI-first food recommendation engine powered by vector embeddings ,
+            multi-LLM architecture and langchain. Committed to writing
+            efficient, testable code and solving complex technical challenges
+            across the full web stack. Outside of work, I enjoy gaming, watching
+            sports and doing fitness activities. Let’s connect!
           </div>
         </div>
       </div>
