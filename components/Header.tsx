@@ -62,7 +62,7 @@ function Header({}: Props) {
         className="flex flex-row items-center text-gray-300 cursor-pointer"
       >
         <a
-          href="/assets/docs/Saad_Ilyas-Resume 04.2025.pdf"
+          href="/assets/docs/Saad_Ilyas-Resume 09.2025.pdf"
           download="Saad_Ilyas_Resume.pdf"
           className="flex items-center space-x-2 text-gray-300 hover:text-white transition-all duration-200"
         >
