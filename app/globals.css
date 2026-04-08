@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-background-dark font-display;
+  overflow-x: hidden;
+}
+
+.binary-particle {
+  position: absolute;
+  font-family: 'Space Grotesk', sans-serif;
+  color: #06f906;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Green glow + dim pulse for icons */
+@keyframes glow-dim {
+  0% {
+    opacity: 0.5;
+    text-shadow:
+      0 0 4px rgba(0, 255, 0, 0.3),
+      0 0 8px rgba(0, 255, 0, 0.25);
+  }
+  50% {
+    opacity: 1;
+    text-shadow:
+      0 0 6px rgba(0, 255, 0, 0.6),
+      0 0 14px rgba(0, 255, 0, 0.5),
+      0 0 22px rgba(0, 255, 0, 0.35);
+  }
+  100% {
+    opacity: 0.5;
+    text-shadow:
+      0 0 4px rgba(0, 255, 0, 0.3),
+      0 0 8px rgba(0, 255, 0, 0.25);
+  }
+}
+
+.glow-dim {
+  animation: glow-dim 2.2s ease-in-out infinite;
+}
+
+/* Hide system cursor only on devices that actually have a mouse */
+@media (hover: hover) and (pointer: fine) {
+  html, body, a, button, input, textarea, select {
+    cursor: none !important;
+  }
+}
+
+.matrix-cursor-dot,
+.matrix-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate3d(-999px, -999px, 0);
+  will-change: transform;
+}
+
+.matrix-cursor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(6, 249, 6, 0.95);
+  box-shadow:
+    0 0 10px rgba(6, 249, 6, 0.45),
+    0 0 18px rgba(6, 249, 6, 0.25);
+}
+
+.matrix-cursor-ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid rgba(6, 249, 6, 0.35);
+  box-shadow: 0 0 18px rgba(6, 249, 6, 0.12);
+  opacity: 0.9;
+}
