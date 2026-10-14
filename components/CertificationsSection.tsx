@@ -1,8 +1,10 @@
 import Image from "next/image";
+import { Award, ExternalLink } from "lucide-react";
 import { SectionWrapper } from "./SectionWrapper";
 import { Container } from "./Container";
 import { urlFor } from "@/lib/sanity.image";
 import { Reveal } from "./Reveal";
+import { SectionHeader } from "./ui/SectionHeader";
 
 export type Certification = {
   _id: string;
@@ -34,56 +36,83 @@ export function CertificationsSection({ certifications }: Props) {
       id="certifications"
       withParticles
       contained={false}
-      className="py-8 md:py-16"
+      className="py-16 md:py-24"
     >
       <Container>
-        <Reveal>
-          <h2 className="text-white text-3xl sm:text-4xl font-bold leading-tight tracking-[-0.015em] pb-8 md:pb-10 pt-2 text-center">
-            Certifications
-          </h2>
-        </Reveal>
+        <SectionHeader
+          index="03"
+          label="CERTIFICATIONS"
+          title="Certifications"
+          className="mb-10 md:mb-14"
+        />
 
-        {/* 1 col mobile, 2 col sm, 3 col md */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {items.map((cert, i) => {
             const logoUrl = cert.logo
               ? urlFor(cert.logo).width(120).height(120).url()
               : null;
+            const hasFooter = cert.credentialId || cert.credentialUrl;
 
             return (
-              <Reveal key={cert._id} delay={i * 0.08}>
-                <article className="p-3 sm:p-4 flex items-center gap-4 sm:gap-5 bg-white/5 border border-primary/20 rounded-xl overflow-hidden shadow-soft transition-all duration-300 ease-out hover:border-primary hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(6,249,6,0.14)]">
-                  <div className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 rounded-md bg-white/10 border border-white/10 overflow-hidden flex items-center justify-center">
-                    {logoUrl ? (
-                      <Image
-                        src={logoUrl}
-                        alt={`${cert.issuer || cert.title} logo`}
-                        width={56}
-                        height={56}
-                        className="h-full w-full object-contain"
-                      />
-                    ) : (
-                      <span className="material-symbols-outlined text-primary/70 text-xl sm:text-2xl">
-                        workspace_premium
-                      </span>
-                    )}
-                  </div>
+              <li key={cert._id} className="h-full">
+                <Reveal delay={(i % 3) * 0.08} className="h-full">
+                  <article className="card-interactive flex h-full flex-col p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-tag border border-line bg-white/5">
+                        {logoUrl ? (
+                          <Image
+                            src={logoUrl}
+                            alt={`${cert.issuer || cert.title} logo`}
+                            width={48}
+                            height={48}
+                            className="h-full w-full object-contain"
+                          />
+                        ) : (
+                          <Award aria-hidden="true" className="h-6 w-6 text-primary/70" />
+                        )}
+                      </div>
+                      {cert.date && (
+                        <span className="font-mono text-label-md uppercase text-ink-muted">
+                          {cert.date}
+                        </span>
+                      )}
+                    </div>
 
-                  <div className="min-w-0">
-                    <h3 className="text-primary font-semibold text-sm sm:text-base leading-snug">
+                    <h3 className="mt-5 font-display text-headline-sm font-semibold text-ink">
                       {cert.title}
                     </h3>
                     {cert.issuer && (
-                      <p className="text-white/60 text-xs sm:text-sm mt-0.5 sm:mt-1">
-                        {cert.issuer}
-                      </p>
+                      <p className="mt-1 font-mono text-label-lg text-ink-muted">{cert.issuer}</p>
                     )}
-                  </div>
-                </article>
-              </Reveal>
+
+                    {hasFooter && (
+                      <div className="mt-auto pt-6">
+                        <div aria-hidden="true" className="divider-glow mb-4" />
+                        <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-label-md uppercase">
+                          {cert.credentialId && (
+                            <span className="text-ink-muted">ID: {cert.credentialId}</span>
+                          )}
+                          {cert.credentialUrl && (
+                            <a
+                              href={cert.credentialUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-tag text-primary transition-colors hover:text-ink"
+                            >
+                              View credential
+                              <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+                              <span className="sr-only">for {cert.title}</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </article>
+                </Reveal>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </Container>
     </SectionWrapper>
   );
