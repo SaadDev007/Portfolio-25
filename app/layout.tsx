@@ -34,13 +34,6 @@ export default function RootLayout({
       lang="en"
       className={`dark ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <head>
-        {/* TEMP: removed once every icon is migrated to lucide-react */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
-        />
-      </head>
       {/*
         overflow-x-hidden is on body via CSS, NOT on any wrapper div.
         Any overflow:hidden/auto on a parent breaks position:sticky on children.

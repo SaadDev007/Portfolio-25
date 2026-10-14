@@ -113,7 +113,7 @@ export function Header({
           <a href="#home" className="flex items-center gap-3 rounded-tag text-ink">
             <Braces
               aria-hidden="true"
-              className="glow-dim h-5 w-5 text-primary drop-shadow-[0_0_6px_rgba(6,249,6,0.6)]"
+              className="glow-dim h-5 w-5 text-primary"
               strokeWidth={2.25}
             />
             <span className="select-none font-display text-[15px] font-bold uppercase leading-tight tracking-[0.2em] sm:text-headline-sm sm:font-bold">

@@ -124,7 +124,7 @@ export function HeroSection({ hero }: HeroProps) {
                   {location}
                 </span>
                 <span className="pill border-primary/30 text-primary">
-                  <StatusDot />
+                  <StatusDot pings={4} />
                   <span>
                     {availabilityLabel}
                     {": "}

@@ -67,7 +67,6 @@ const config: Config = {
         "gutter-mobile": "1rem"
       },
       boxShadow: {
-        soft: "0 10px 30px rgba(0, 0, 0, 0.25)",
         glow: "0 0 20px rgba(6, 249, 6, 0.15), inset 0 0 12px rgba(6, 249, 6, 0.05)",
         "glow-btn": "0 0 24px rgba(6, 249, 6, 0.45)",
         focus: "0 0 0 1px #000000, 0 0 0 2px #06f906, 0 0 10px rgba(6, 249, 6, 0.4)"

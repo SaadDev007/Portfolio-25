@@ -101,7 +101,7 @@ export function CertificationsSection({ certifications }: Props) {
                             >
                               View credential
                               <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
-                              <span className="sr-only">for {cert.title}</span>
+                              <span className="sr-only">{` for ${cert.title}`}</span>
                             </a>
                           )}
                         </div>
