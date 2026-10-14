@@ -24,7 +24,7 @@ export function HeroBackground() {
   );
 }
 
-/** Front layer: readability fades + HUD tag, above the particles. */
+/** Front layer: readability fades, above the particles. */
 export function HeroOverlay() {
   return (
     <div
@@ -35,12 +35,6 @@ export function HeroOverlay() {
       <div className="absolute inset-y-0 left-0 hidden w-3/5 bg-gradient-to-r from-background-dark/80 via-background-dark/30 to-transparent lg:block" />
       <div className="absolute inset-0 bg-gradient-to-b from-background-dark/50 via-background-dark/20 to-background-dark/80 lg:hidden" />
       <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background-dark to-transparent" />
-
-      {/* HUD tag (top-right, like the Stitch design) */}
-      <div className="absolute right-4 top-4 hidden items-center gap-2 rounded-tag border border-primary/30 bg-black/70 px-3 py-1 font-mono text-[10px] tracking-[0.08em] text-primary backdrop-blur-md sm:flex">
-        <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-        {"// SYS: ISOMETRIC_SIMULATION // STATUS: ONLINE"}
-      </div>
     </div>
   );
 }
