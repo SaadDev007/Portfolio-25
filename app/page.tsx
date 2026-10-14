@@ -30,8 +30,13 @@ export default async function HomePage() {
     ]);
 
   return (
-    <main className="min-h-screen bg-background-dark text-white">
-      <Header title={siteSettings?.siteTitle || "SAAD ILYAS"} />
+    <main className="min-h-screen bg-canvas text-ink">
+      <Header
+        title={siteSettings?.siteTitle || "SAAD ILYAS"}
+        resumeUrl={hero?.resumeUrl}
+        github={contact?.github}
+        linkedin={contact?.linkedin}
+      />
 
       <HeroSection hero={hero} />
       <ProjectsSection projects={projects} />
