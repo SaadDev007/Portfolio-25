@@ -5,7 +5,6 @@ import { Container } from "./Container";
 import { Reveal } from "./Reveal";
 import { Typewriter } from "./Typewriter";
 import { HeroBackground, HeroOverlay } from "./HeroBackground";
-import { TerminalLine, TerminalWindow } from "./ui/TerminalWindow";
 import { StatusDot } from "./ui/StatusDot";
 import { CountUp } from "./ui/CountUp";
 
@@ -41,20 +40,6 @@ const defaultStats: Stat[] = [
   { label: "Stack", value: "TS / React" },
 ];
 
-// Small syntax-highlight helpers for the engineer.ts card
-const Kw = ({ children }: { children: React.ReactNode }) => (
-  <span className="text-primary/60">{children}</span>
-);
-const Key = ({ children }: { children: React.ReactNode }) => (
-  <span className="text-ink">{children}</span>
-);
-const Str = ({ value }: { value: string }) => (
-  <span className="text-primary">{JSON.stringify(value)}</span>
-);
-const P = ({ children }: { children: React.ReactNode }) => (
-  <span className="text-ink-muted">{children}</span>
-);
-
 export function HeroSection({ hero }: HeroProps) {
   const data = hero || {};
   const stats = hero?.stats?.length ? hero.stats : defaultStats;
@@ -70,10 +55,6 @@ export function HeroSection({ hero }: HeroProps) {
     .map((s) => s.trim())
     .filter(Boolean);
 
-  // engineer.ts is generated from Sanity data only
-  let line = 0;
-  const n = () => ++line;
-
   return (
     <SectionWrapper
       id="home"
@@ -85,7 +66,7 @@ export function HeroSection({ hero }: HeroProps) {
     >
       <Container>
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left: bio + CTAs */}
+          {/* Left: bio + CTAs. Right column stays open so the 3D scene shows through. */}
           <div className="flex flex-col items-start lg:col-span-7">
             <Reveal delay={0.05}>
               <span aria-hidden="true" className="pill text-primary">
@@ -110,6 +91,16 @@ export function HeroSection({ hero }: HeroProps) {
               <p className="mt-3 font-mono text-label-lg uppercase tracking-[0.12em] text-primary sm:text-[15px] sm:leading-6">
                 {role}
               </p>
+
+              {stack.length > 0 && (
+                <ul aria-label="Tech stack" className="mt-5 flex flex-wrap gap-2">
+                  {stack.map((s) => (
+                    <li key={s} className="tag bg-black/60 backdrop-blur-md">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               <p className="mt-5 max-w-xl text-body-md text-ink/85 sm:text-body-lg">
                 {data.description ||
@@ -153,59 +144,6 @@ export function HeroSection({ hero }: HeroProps) {
             </Reveal>
           </div>
 
-          {/* Right: engineer.ts terminal */}
-          <Reveal delay={0.25} className="w-full min-w-0 lg:col-span-5">
-            <TerminalWindow title="engineer.ts">
-              <TerminalLine n={n()}>
-                <Kw>const</Kw> <Key>engineer</Key> <P>= {"{"}</P>
-              </TerminalLine>
-              <TerminalLine n={n()} indent={1}>
-                <Key>name</Key>
-                <P>: </P>
-                <Str value={name} />
-                <P>,</P>
-              </TerminalLine>
-              <TerminalLine n={n()} indent={1}>
-                <Key>role</Key>
-                <P>: </P>
-                <Str value={role} />
-                <P>,</P>
-              </TerminalLine>
-              <TerminalLine n={n()} indent={1}>
-                <Key>location</Key>
-                <P>: </P>
-                <Str value={location} />
-                <P>,</P>
-              </TerminalLine>
-              <TerminalLine n={n()} indent={1}>
-                <Key>stack</Key>
-                <P>: [</P>
-              </TerminalLine>
-              {stack.map((s) => (
-                <TerminalLine key={s} n={n()} indent={2}>
-                  <Str value={s} />
-                  <P>,</P>
-                </TerminalLine>
-              ))}
-              <TerminalLine n={n()} indent={1}>
-                <P>],</P>
-              </TerminalLine>
-              <TerminalLine n={n()} indent={1}>
-                <Key>availability</Key>
-                <P>: </P>
-                <Str value={availabilityValue} />
-                <P>,</P>
-              </TerminalLine>
-              <TerminalLine n={n()}>
-                <P>{"};"}</P>
-              </TerminalLine>
-              <TerminalLine n={n()} />
-              <TerminalLine n={n()}>
-                <Kw>export default</Kw> <Key>engineer</Key>
-                <P>;</P>
-              </TerminalLine>
-            </TerminalWindow>
-          </Reveal>
         </div>
 
         {/* Stats: telemetry counters */}
