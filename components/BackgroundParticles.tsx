@@ -22,7 +22,10 @@ const particles = [
 
 export function BackgroundParticles() {
   return (
-    <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
+    >
       {particles.map((p, index) => (
         <motion.span
           key={index}

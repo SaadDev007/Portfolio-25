@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
 type TypewriterProps = {
   text: string;
@@ -13,9 +14,15 @@ export function Typewriter({
   speed = 100,
   cursor = true,
 }: TypewriterProps) {
+  const reduce = useReducedMotion();
   const [displayed, setDisplayed] = useState("");
 
   useEffect(() => {
+    if (reduce) {
+      setDisplayed(text);
+      return;
+    }
+
     let i = 0;
     const interval = setInterval(() => {
       setDisplayed(text.slice(0, i + 1));
@@ -24,7 +31,7 @@ export function Typewriter({
     }, speed);
 
     return () => clearInterval(interval);
-  }, [text, speed]);
+  }, [text, speed, reduce]);
 
   return (
     <span>

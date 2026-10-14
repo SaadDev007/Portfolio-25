@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUp } from "lucide-react";
 
 export function BackToTop() {
   const [show, setShow] = useState(false);
@@ -22,7 +23,7 @@ export function BackToTop() {
           type="button"
           onClick={goTop}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-50 h-11 w-11 rounded-full bg-primary/90 text-black shadow-soft border border-primary/30 backdrop-blur flex items-center justify-center"
+          className="fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-card border border-primary/40 bg-surface/90 text-primary backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-200 hover:border-line-strong hover:bg-surface-hover hover:shadow-glow"
           initial={{ opacity: 0, y: 12, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.98 }}
@@ -30,13 +31,7 @@ export function BackToTop() {
           whileHover={{ y: -2, scale: 1.05 }}
           whileTap={{ scale: 0.98 }}
         >
-          <motion.span
-            className="material-symbols-outlined text-[22px] leading-none"
-            animate={{ y: [0, -2, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          >
-            arrow_upward
-          </motion.span>
+          <ArrowUp aria-hidden="true" className="h-5 w-5" strokeWidth={2.25} />
         </motion.button>
       )}
     </AnimatePresence>
