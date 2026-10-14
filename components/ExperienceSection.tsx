@@ -1,8 +1,21 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
+import { Building2 } from "lucide-react";
 import { SectionWrapper } from "./SectionWrapper";
 import { Container } from "./Container";
 import { urlFor } from "@/lib/sanity.image";
 import { Reveal } from "./Reveal";
+import { SectionHeader } from "./ui/SectionHeader";
+import { StatusDot } from "./ui/StatusDot";
 
 export type Experience = {
   _id: string;
@@ -58,101 +71,182 @@ const fallbackExperience: Experience[] = [
   },
 ];
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// "2024-07" -> "Jul 2024"; anything else is shown as entered
+function formatDate(value?: string) {
+  if (!value) return "";
+  const m = value.trim().match(/^(\d{4})-(\d{1,2})$/);
+  if (!m) return value;
+  const month = MONTHS[Number(m[2]) - 1];
+  return month ? `${month} ${m[1]}` : value;
+}
+
 function formatRange(e: Experience) {
   if (!e.startDate && !e.endDate) return "";
-  const end = e.isCurrent ? "Present" : e.endDate || "";
-  return `${e.startDate || ""} - ${end}`.trim();
+  const end = e.isCurrent ? "Present" : formatDate(e.endDate);
+  return `${formatDate(e.startDate)} – ${end}`.trim();
 }
 
 export function ExperienceSection({ experience }: ExperienceProps) {
   const items = experience?.length ? experience : fallbackExperience;
+  const reduce = useReducedMotion();
+
+  const listRef = useRef<HTMLOListElement>(null);
+  const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const [stops, setStops] = useState<number[]>([]);
+  const [litCount, setLitCount] = useState(0);
+
+  // Line draws as the timeline scrolls through the viewport
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start 75%", "end 60%"],
+  });
+  const lineScale = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+
+  // Where each node sits along the line (0..1)
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const measure = () => {
+      const h = list.offsetHeight || 1;
+      setStops(
+        nodeRefs.current.map((n) => {
+          if (!n) return 1;
+          const top = n.getBoundingClientRect().top - list.getBoundingClientRect().top;
+          return (top + n.offsetHeight / 2) / h;
+        })
+      );
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(list);
+    return () => ro.disconnect();
+  }, [items.length]);
+
+  const updateLit = (v: number) => setLitCount(stops.filter((s) => v >= s - 0.01).length);
+  useMotionValueEvent(scrollYProgress, "change", updateLit);
+  useEffect(() => updateLit(scrollYProgress.get()), [stops]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <SectionWrapper
       id="experience"
       withParticles
       contained={false}
-      className="py-8 md:py-16"
+      className="py-16 md:py-24"
     >
       <Container>
-        <Reveal>
-          <h2 className="text-white text-3xl sm:text-4xl font-bold leading-tight tracking-[-0.015em] pb-8 md:pb-10 pt-2 text-center">
-            Experience
-          </h2>
-        </Reveal>
+        <SectionHeader index="02" label="EXPERIENCE" title="Experience" className="mb-10 md:mb-14" />
 
         <div className="relative mx-auto max-w-[980px]">
-          {/* timeline line — left-[10px] on mobile, left-[14px] on sm+ */}
-          <div className="absolute left-[10px] sm:left-[14px] top-1 bottom-1 w-[2px] bg-primary/40 glow-dim" />
+          {/* track + glowing progress line */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-2 left-[7px] top-2 w-px bg-primary/15"
+          />
+          <motion.div
+            aria-hidden="true"
+            className="absolute bottom-2 left-[6.5px] top-2 w-[2px] origin-top bg-primary shadow-[0_0_10px_rgba(6,249,6,0.7)]"
+            style={{ scaleY: reduce ? 1 : lineScale }}
+          />
 
-          <div className="flex flex-col gap-8 sm:gap-12">
+          <ol ref={listRef} className="flex flex-col gap-8 pl-8 md:gap-10 md:pl-12">
             {items.map((item, i) => {
               const logoUrl = item.logo
                 ? urlFor(item.logo).width(120).height(120).fit("crop").url()
                 : null;
+              const lit = reduce || i < litCount;
+              const range = formatRange(item);
 
               return (
-                <Reveal key={item._id} delay={i * 0.08}>
-                  {/* pl-10 on mobile (40px), pl-14 sm, pl-16 md */}
-                  <div className="relative pl-10 sm:pl-14 md:pl-16">
-                    {/* timeline node */}
-                    <div className="absolute left-[3px] sm:left-[7px] top-3 h-4 w-4 rounded-full border-2 border-primary bg-background-dark" />
+                <li key={item._id} className="relative">
+                  {/* timeline node */}
+                  <span
+                    ref={(el) => {
+                      nodeRefs.current[i] = el;
+                    }}
+                    aria-hidden="true"
+                    className={`absolute -left-8 top-7 flex h-4 w-4 items-center justify-center rounded-full border-2 bg-black transition-[border-color,box-shadow] duration-500 md:-left-12 ${
+                      lit
+                        ? "border-primary shadow-[0_0_12px_rgba(6,249,6,0.8)]"
+                        : "border-primary/30"
+                    }`}
+                  >
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full transition-colors duration-500 ${
+                        lit ? "bg-primary" : "bg-primary/20"
+                      }`}
+                    />
+                  </span>
 
-                    <div className="flex gap-3 sm:gap-5">
-                      {/* logo box — smaller on mobile */}
-                      <div className="h-10 w-10 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-md border border-white/10 bg-white/5">
-                        {logoUrl ? (
-                          <Image
-                            src={logoUrl}
-                            alt={`${item.company} logo`}
-                            width={56}
-                            height={56}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <div className="h-full w-full grid place-items-center text-white/40 text-[10px]">
-                            logo
-                          </div>
-                        )}
-                      </div>
+                  <Reveal delay={0.05}>
+                    <article className="card-interactive p-5 md:p-6">
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                        {/* logo */}
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-tag border border-line bg-white/5 sm:h-14 sm:w-14">
+                          {logoUrl ? (
+                            <Image
+                              src={logoUrl}
+                              alt={`${item.company} logo`}
+                              width={56}
+                              height={56}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <Building2 aria-hidden="true" className="h-5 w-5 text-ink-muted" />
+                          )}
+                        </div>
 
-                      <div className="flex-1 min-w-0">
-                        <h3 className="text-primary text-lg sm:text-xl md:text-2xl font-bold leading-tight">
-                          {item.role}
-                        </h3>
-
-                        <p className="text-white/60 text-sm sm:text-base">
-                          {item.company}
-                          {formatRange(item) ? ` | ${formatRange(item)}` : ""}
-                        </p>
-
-                        {item.summary?.length ? (
-                          <div className="mt-3 space-y-1.5 sm:space-y-2 text-white/80 text-sm leading-relaxed">
-                            {item.summary.map((point, idx) => (
-                              <p key={idx}>{point}</p>
-                            ))}
-                          </div>
-                        ) : null}
-
-                        {item.technologies?.length ? (
-                          <div className="mt-3 flex flex-wrap gap-1.5 sm:gap-2">
-                            {item.technologies.map((tech) => (
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                            <h3 className="font-display text-[20px] font-semibold leading-7 tracking-[-0.01em] text-ink md:text-headline-md">
+                              {item.role}
+                            </h3>
+                            {range && (
                               <span
-                                key={tech}
-                                className="text-[10px] sm:text-xs font-semibold bg-primary/15 text-primary px-2 sm:px-3 py-1 rounded-full border border-primary/30"
+                                className={`tag w-fit shrink-0 gap-2 whitespace-nowrap ${
+                                  item.isCurrent ? "" : "border-line bg-transparent text-ink-muted"
+                                }`}
                               >
-                                {tech}
+                                {item.isCurrent && <StatusDot ping={false} />}
+                                {range}
                               </span>
-                            ))}
+                            )}
                           </div>
-                        ) : null}
+                          <p className="mt-1 font-mono text-label-lg text-ink-muted">
+                            {item.company}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                </Reveal>
+
+                      {item.summary?.length ? (
+                        <ul className="mt-5 space-y-2.5">
+                          {item.summary.map((point, idx) => (
+                            <li key={idx} className="flex items-start gap-3 text-body-md text-ink/80">
+                              <span aria-hidden="true" className="select-none font-mono text-primary">
+                                ›
+                              </span>
+                              <span className="min-w-0 break-words">{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+
+                      {item.technologies?.length ? (
+                        <ul className="mt-5 flex flex-wrap gap-2">
+                          {item.technologies.map((tech) => (
+                            <li key={tech} className="tag">
+                              {tech}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </article>
+                  </Reveal>
+                </li>
               );
             })}
-          </div>
+          </ol>
         </div>
       </Container>
     </SectionWrapper>
