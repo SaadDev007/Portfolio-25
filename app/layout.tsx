@@ -1,8 +1,23 @@
 import type { Metadata } from "next";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { BackToTop } from "../components/BacktoTop";
 import { MatrixCursor } from "@/components/MatrixCursor";
 import { ScrollReset } from "@/components/ScrollReset";
+import { MotionProvider } from "@/components/MotionProvider";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "SAAD ILYAS",
@@ -15,18 +30,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html
+      lang="en"
+      className={`dark ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin=""
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
-          rel="stylesheet"
-        />
+        {/* TEMP: removed once every icon is migrated to lucide-react */}
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
@@ -37,12 +46,14 @@ export default function RootLayout({
         Any overflow:hidden/auto on a parent breaks position:sticky on children.
       */}
       <body>
-        <div className="relative flex min-h-screen w-full flex-col">
-          <ScrollReset />
-          <MatrixCursor />
-          <BackToTop />
-          {children}
-        </div>
+        <MotionProvider>
+          <div className="relative flex min-h-screen w-full flex-col">
+            <ScrollReset />
+            <MatrixCursor />
+            <BackToTop />
+            {children}
+          </div>
+        </MotionProvider>
       </body>
     </html>
   );
