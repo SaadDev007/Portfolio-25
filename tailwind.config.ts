@@ -3,6 +3,11 @@ import type { Config } from "tailwindcss";
 // Design tokens from design-reference/DESIGN.md ("Cybernetic Precision").
 // The prose "Core Swatches" are the source of truth.
 const config: Config = {
+  // hover: styles only apply on devices that can hover, so cards don't get
+  // stuck in their lifted/glowing state after a tap on touch screens.
+  future: {
+    hoverOnlyWhenSupported: true
+  },
   darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx}",

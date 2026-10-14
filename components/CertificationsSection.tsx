@@ -97,7 +97,7 @@ export function CertificationsSection({ certifications }: Props) {
                               href={cert.credentialUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-tag text-primary transition-colors hover:text-ink"
+                              className="-my-3 inline-flex items-center gap-1.5 rounded-tag py-3 text-primary transition-colors hover:text-ink"
                             >
                               View credential
                               <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />

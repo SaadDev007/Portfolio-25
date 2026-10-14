@@ -147,19 +147,24 @@ export function HeroSection({ hero }: HeroProps) {
         </div>
 
         {/* Stats: telemetry counters */}
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3 lg:mt-16 lg:gap-6">
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:mt-16 lg:gap-6">
           {stats.map((stat, i) => {
             const numeric = /\d/.test(stat.value);
             return (
-              <Reveal key={stat.label} delay={0.35 + i * 0.08} className="h-full">
-                <div className="card-interactive flex h-full flex-col justify-between gap-3 bg-surface/80 p-6 backdrop-blur-md">
+              <Reveal
+                key={stat.label}
+                delay={0.35 + i * 0.08}
+                // two numeric counters share a row on phones; text stats span it
+                className={`h-full ${numeric ? "" : "col-span-2 md:col-span-1"}`}
+              >
+                <div className="card-interactive flex h-full flex-col justify-between gap-3 bg-surface/80 p-5 backdrop-blur-md sm:p-6">
                   <span className="font-mono text-label-md uppercase text-ink-muted">
                     {stat.label}
                   </span>
                   {numeric ? (
                     <CountUp
                       value={stat.value}
-                      className="font-display text-[44px] font-bold leading-none tracking-[-0.03em] text-primary lg:text-display"
+                      className="font-display text-[40px] font-bold leading-none tracking-[-0.03em] text-primary sm:text-[44px] lg:text-display"
                     />
                   ) : (
                     <span className="font-display text-headline-sm font-semibold text-ink">

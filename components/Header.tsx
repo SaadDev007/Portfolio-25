@@ -110,7 +110,7 @@ export function Header({
       <Container>
         <div className="flex h-16 items-center justify-between gap-4">
           {/* brand */}
-          <a href="#home" className="flex items-center gap-3 rounded-tag text-ink">
+          <a href="#home" className="-my-2 flex items-center gap-3 rounded-tag py-2 text-ink">
             <Braces
               aria-hidden="true"
               className="glow-dim h-5 w-5 text-primary"

@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronDown, ExternalLink, Play, X } from "lucide-react";
 import { SectionWrapper } from "./SectionWrapper";
 import { Container } from "./Container";
@@ -145,7 +145,7 @@ function ProjectLinks({ project }: { project: Project }) {
         <Link
           href={project.liveUrl}
           target="_blank"
-          className="inline-flex items-center gap-1.5 rounded-tag text-primary transition-colors hover:text-ink"
+          className="-my-3 inline-flex items-center gap-1.5 rounded-tag py-3 text-primary transition-colors hover:text-ink"
         >
           Live
           <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
@@ -155,7 +155,7 @@ function ProjectLinks({ project }: { project: Project }) {
         <Link
           href={project.githubUrl}
           target="_blank"
-          className="inline-flex items-center gap-1.5 rounded-tag text-ink-muted transition-colors hover:text-ink"
+          className="-my-3 inline-flex items-center gap-1.5 rounded-tag py-3 text-ink-muted transition-colors hover:text-ink"
         >
           Code
           <GithubIcon className="h-3.5 w-3.5" />
@@ -182,6 +182,23 @@ export function ProjectsSection({ projects }: ProjectsProps) {
   const items = projects?.length ? projects : fallbackProjects;
   const [active, setActive] = useState<Project | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const gridRef = useRef<HTMLUListElement>(null);
+  const reduce = useReducedMotion();
+
+  // When collapsing from far down the expanded list, bring the grid back into
+  // view first; otherwise the page shrinks under the reader (worst on mobile).
+  const toggleShowAll = () => {
+    if (showAll && gridRef.current) {
+      const top = gridRef.current.getBoundingClientRect().top;
+      if (top < 0) {
+        window.scrollTo({
+          top: top + window.scrollY - 96,
+          behavior: reduce ? "auto" : "smooth",
+        });
+      }
+    }
+    setShowAll((s) => !s);
+  };
 
   const featured = items.slice(0, FEATURED_COUNT);
   const rest = items.slice(FEATURED_COUNT);
@@ -246,7 +263,7 @@ export function ProjectsSection({ projects }: ProjectsProps) {
 
         {/* Remaining: compact grid */}
         {rest.length > 0 && (
-          <motion.ul layout className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-8 lg:grid-cols-3">
+          <motion.ul ref={gridRef} layout className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-8 lg:grid-cols-3">
             <AnimatePresence initial={false}>
               {visibleRest.map((p, i) => (
                 <motion.li
@@ -290,7 +307,7 @@ export function ProjectsSection({ projects }: ProjectsProps) {
           <div className="mt-10 flex justify-center">
             <button
               type="button"
-              onClick={() => setShowAll((s) => !s)}
+              onClick={toggleShowAll}
               aria-expanded={showAll}
               className="btn-ghost"
             >
