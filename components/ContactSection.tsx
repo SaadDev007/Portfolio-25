@@ -1,6 +1,9 @@
+import { Mail } from "lucide-react";
 import { SectionWrapper } from "./SectionWrapper";
 import { Container } from "./Container";
 import { Reveal } from "./Reveal";
+import { DecodeText } from "./ui/DecodeText";
+import { GithubIcon, LinkedinIcon } from "./ui/BrandIcons";
 
 export type ContactData = {
   heading?: string;
@@ -23,71 +26,90 @@ export function ContactSection({ contact }: Props) {
       id="contact"
       withParticles
       contained={false}
-      className="py-8 md:py-16"
+      className="py-16 md:py-24"
     >
       <Container>
-        {/* Main content */}
-        <div className="mx-auto max-w-[760px] text-center">
-          <Reveal>
-            <h2 className="text-white text-3xl sm:text-4xl font-bold leading-tight tracking-[-0.015em] pb-3 md:pb-4 pt-2">
-              {data.heading || "Get In Touch"}
-            </h2>
+        {/* Statement card */}
+        <Reveal>
+          <div className="relative overflow-hidden rounded-card border border-line bg-surface px-5 py-14 text-center sm:px-10 md:py-20">
+            {/* radial green glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,249,6,0.10),transparent_65%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
+            />
 
-            <p className="text-white/80 text-sm sm:text-base md:text-lg leading-relaxed mx-auto max-w-[520px]">
-              {data.subheading ||
-                "Have a project in mind or just want to say hello? I'm always open to discussing new ideas and opportunities."}
-            </p>
-          </Reveal>
+            <div className="relative mx-auto flex max-w-[720px] flex-col items-center">
+              <span aria-hidden="true" className="index-label">
+                {"// 05. CONTACT"}
+              </span>
 
-          {/* Contact actions */}
-          <Reveal delay={0.08}>
-            <div className="mt-6 sm:mt-8 flex flex-wrap justify-center gap-3 sm:gap-4">
-              {data.email && (
-                <a
-                  href={`mailto:${data.email}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-black shadow-soft hover:bg-white transition-transform duration-200 ease-out hover:scale-[1.02] active:scale-[0.99]"
-                >
-                  <span className="material-symbols-outlined text-sm">mail</span>
-                  <span className="truncate max-w-[200px]">{data.email}</span>
-                </a>
-              )}
+              <h2 className="mt-4 font-display text-display-mobile text-ink md:text-display">
+                <DecodeText text={data.heading || "Get In Touch"} />
+              </h2>
 
-              {data.github && (
-                <a
-                  href={data.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-primary hover:bg-primary/10 transition-transform duration-200 ease-out hover:scale-[1.02] active:scale-[0.99]"
-                >
-                  <span className="material-symbols-outlined text-sm">code</span>
-                  GitHub
-                </a>
-              )}
+              <p className="mx-auto mt-5 max-w-[560px] text-body-md text-ink/75 sm:text-body-lg">
+                {data.subheading ||
+                  "Have a project in mind or just want to say hello? I'm always open to discussing new ideas and opportunities."}
+              </p>
 
-              {data.linkedin && (
-                <a
-                  href={data.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-primary hover:bg-primary/10 transition-transform duration-200 ease-out hover:scale-[1.02] active:scale-[0.99]"
-                >
-                  <span className="material-symbols-outlined text-sm">business_center</span>
-                  LinkedIn
-                </a>
+              {/* Contact actions */}
+              {(data.email || data.linkedin || data.github) && (
+                <div className="mt-10 flex w-full flex-col items-center gap-5">
+                  {data.email && (
+                    <a
+                      href={`mailto:${data.email}`}
+                      className="btn-primary max-w-full"
+                    >
+                      <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />
+                      <span className="truncate">{data.email}</span>
+                    </a>
+                  )}
+
+                  {(data.linkedin || data.github) && (
+                    <div className="flex flex-wrap justify-center gap-3">
+                      {data.github && (
+                        <a
+                          href={data.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-ghost btn-sm"
+                        >
+                          <GithubIcon className="h-4 w-4" />
+                          GitHub
+                        </a>
+                      )}
+
+                      {data.linkedin && (
+                        <a
+                          href={data.linkedin}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-ghost btn-sm"
+                        >
+                          <LinkedinIcon className="h-4 w-4" />
+                          LinkedIn
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
               )}
             </div>
-          </Reveal>
-        </div>
-
-        {/* Footer strip */}
-        <Reveal delay={0.12}>
-          <div className="mt-10 sm:mt-14 border-t border-primary/25 pt-8 sm:pt-10">
-            <p className="text-center text-xs text-white/60">
-              © {year} Saad Ilyas — Islamabad, Pakistan<br />
-              Powered by Next.js & Sanity.
-            </p>
           </div>
         </Reveal>
+
+        {/* Footer strip */}
+        <footer className="mt-12 md:mt-16">
+          <div aria-hidden="true" className="divider-glow" />
+          <p className="pt-8 text-center font-mono text-label-md uppercase leading-6 text-ink-muted">
+            © {year} Saad Ilyas — Islamabad, Pakistan<br />
+            Powered by Next.js & Sanity.
+          </p>
+        </footer>
       </Container>
     </SectionWrapper>
   );
